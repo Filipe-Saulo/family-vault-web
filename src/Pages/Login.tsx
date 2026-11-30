@@ -135,6 +135,13 @@ function Login() {
                             Entrar como demo
                         </Button>
                     </section>
+
+                    <p className="mt-4 text-center text-xs text-muted-foreground">
+                        Este projeto roda num servidor gratuito, que desliga
+                        quando fica sem uso. Por isso o primeiro acesso pode
+                        levar alguns segundos e, se der erro, é só tentar de
+                        novo; depois disso, tudo funciona normalmente.
+                    </p>
                 </CardContent>
             </Card>
         </div>
