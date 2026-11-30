@@ -2,6 +2,7 @@ import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
+import logo from '../assets/logo.png'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Input } from '../components/ui/input'
@@ -43,7 +44,8 @@ function Login() {
                 </div>
 
                 <CardHeader>
-                    <CardTitle className="text-2xl text-center">
+                    <CardTitle className="text-2xl flex items-center justify-center gap-2">
+                        <img src={logo} alt="" className="size-10" />
                         Family Vault
                     </CardTitle>
                 </CardHeader>
