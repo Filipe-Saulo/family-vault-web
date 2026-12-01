@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Filter } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { AppShell } from '../components/AppShell'
 import { Badge } from '../components/ui/badge'
@@ -18,12 +19,14 @@ import {
     TableHeader,
     TableRow,
 } from '../components/ui/table'
+import { formatCurrency } from '../lib/currency'
 import { queryKeys } from '../lib/query-keys'
 import { TRANSACTION_CODE } from '../lib/transaction-code'
 import { dashboardService } from '../services/dashboard/dashboard-service'
 import type { IDashboardSummaryQueryRequest } from '../types/dashboard'
 
 function Dashboard() {
+    const { t } = useTranslation()
     const [filters, setFilters] = useState<IDashboardSummaryQueryRequest>({})
     const [startDateInput, setStartDateInput] = useState('')
     const [endDateInput, setEndDateInput] = useState('')
@@ -33,12 +36,6 @@ function Dashboard() {
         queryKey: queryKeys.dashboard.summary(filters),
         queryFn: () => dashboardService.getSummary(filters),
     })
-
-    const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-        }).format(amount)
 
     const handleApplyFilters = () => {
         setFilters({
@@ -60,15 +57,15 @@ function Dashboard() {
         <AppShell>
             <div className="bg-card rounded-lg shadow">
                 <PageHeader
-                    title="Dashboard"
-                    description="Resumo financeiro do período"
+                    title={t('nav.dashboard')}
+                    description={t('dashboard.description')}
                     actions={
                         <Button
                             variant="outline"
                             onClick={() => setShowFilterPanel(!showFilterPanel)}
                         >
                             <Filter className="mr-2 h-4 w-4" />
-                            Filtros
+                            {t('common.filters')}
                         </Button>
                     }
                 />
@@ -76,7 +73,7 @@ function Dashboard() {
                 {showFilterPanel && (
                     <div className="border-b p-4 bg-muted/30">
                         <FilterPanel
-                            title="Filtrar por período"
+                            title={t('dashboard.filterTitle')}
                             onSearch={handleApplyFilters}
                             onClear={handleClearFilters}
                             onClose={() => setShowFilterPanel(false)}
@@ -86,7 +83,7 @@ function Dashboard() {
                                         htmlFor="dashboard-start-date"
                                         className="sr-only"
                                     >
-                                        Data inicial
+                                        {t('dashboard.startDate')}
                                     </label>
                                     <Input
                                         id="dashboard-start-date"
@@ -100,7 +97,7 @@ function Dashboard() {
                                         htmlFor="dashboard-end-date"
                                         className="sr-only"
                                     >
-                                        Data final
+                                        {t('dashboard.endDate')}
                                     </label>
                                     <Input
                                         id="dashboard-end-date"
@@ -122,14 +119,16 @@ function Dashboard() {
                         isError={!!error}
                         errorAction={
                             <Button variant="outline" onClick={() => refetch()}>
-                                Tentar novamente
+                                {t('common.tryAgain')}
                             </Button>
                         }
                     >
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Entradas</CardTitle>
+                                    <CardTitle>
+                                        {t('dashboard.income')}
+                                    </CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <p className="text-2xl font-semibold text-green-600">
@@ -142,7 +141,9 @@ function Dashboard() {
 
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Saídas</CardTitle>
+                                    <CardTitle>
+                                        {t('dashboard.expense')}
+                                    </CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <p className="text-2xl font-semibold text-red-600">
@@ -155,7 +156,9 @@ function Dashboard() {
 
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>Saldo</CardTitle>
+                                    <CardTitle>
+                                        {t('dashboard.balance')}
+                                    </CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <p
@@ -174,16 +177,20 @@ function Dashboard() {
                         <PageState
                             isLoading={false}
                             isEmpty={byCategory.length === 0}
-                            emptyTitle="Nenhum gasto por categoria no período"
+                            emptyTitle={t('dashboard.emptyTitle')}
                         >
                             <div className="rounded-md border">
                                 <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead>Categoria</TableHead>
-                                            <TableHead>Tipo</TableHead>
+                                            <TableHead>
+                                                {t('dashboard.category')}
+                                            </TableHead>
+                                            <TableHead>
+                                                {t('dashboard.type')}
+                                            </TableHead>
                                             <TableHead className="text-right">
-                                                Total
+                                                {t('dashboard.total')}
                                             </TableHead>
                                         </TableRow>
                                     </TableHeader>

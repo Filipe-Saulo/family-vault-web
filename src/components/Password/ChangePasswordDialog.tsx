@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 import { useAuth } from '../../contexts/AuthContext'
@@ -30,6 +31,7 @@ const emptyValues: ChangePasswordFormData = {
 }
 
 export function ChangePasswordDialog() {
+    const { t } = useTranslation()
     const { logout } = useAuth()
     const [open, setOpen] = useState(false)
 
@@ -46,7 +48,7 @@ export function ChangePasswordDialog() {
             form.reset(emptyValues)
             // a API revogou as sessões: encerra a do painel
             await logout(false)
-            toast.success('Senha alterada. Entre novamente.')
+            toast.success(t('password.changedSignIn'))
         },
         onError: (error) => {
             toast.error(extractApiErrorMessage(error))
@@ -63,16 +65,15 @@ export function ChangePasswordDialog() {
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
                 <button className="text-sm hover:underline text-left">
-                    Trocar minha senha
+                    {t('password.changeMine')}
                 </button>
             </DialogTrigger>
 
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Trocar minha senha</DialogTitle>
+                    <DialogTitle>{t('password.changeMine')}</DialogTitle>
                     <DialogDescription>
-                        Ao concluir, você será desconectado e precisará entrar
-                        novamente.
+                        {t('password.changeDescription')}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -86,25 +87,25 @@ export function ChangePasswordDialog() {
                         <PasswordField
                             control={form.control}
                             name="currentPassword"
-                            label="Senha atual"
+                            label={t('password.current')}
                             autoComplete="current-password"
                         />
                         <PasswordField
                             control={form.control}
                             name="password"
-                            label="Nova senha"
+                            label={t('password.new')}
                             autoComplete="new-password"
                         />
                         <PasswordField
                             control={form.control}
                             name="passwordConfirm"
-                            label="Confirmar nova senha"
+                            label={t('password.confirmNew')}
                             autoComplete="new-password"
                         />
 
                         <FormActions
                             onCancel={() => handleOpenChange(false)}
-                            onSubmitLabel="Trocar senha"
+                            onSubmitLabel={t('password.change')}
                             isSubmitting={mutation.isPending}
                         />
                     </form>

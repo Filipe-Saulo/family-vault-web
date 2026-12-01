@@ -1,16 +1,19 @@
 import type { FormEvent } from 'react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import logo from '../assets/logo.png'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Input } from '../components/ui/input'
+import { LanguageSelect } from '../components/ui/language-select'
 import { ThemeToggle } from '../components/ui/theme-toggle'
 import { useAuth } from '../contexts/AuthContext'
 import { DEMO_EMAIL, DEMO_PASSWORD } from '../lib/demo'
 
 function Login() {
+    const { t } = useTranslation()
     const { login, user } = useAuth()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -39,7 +42,8 @@ function Login() {
     return (
         <div className="flex items-center justify-center min-h-screen bg-background">
             <Card className="w-full max-w-md relative">
-                <div className="absolute right-4 top-4">
+                <div className="absolute right-4 top-4 flex items-center gap-1">
+                    <LanguageSelect />
                     <ThemeToggle />
                 </div>
 
@@ -57,7 +61,7 @@ function Login() {
                                 htmlFor="email"
                                 className="block text-sm font-medium text-foreground"
                             >
-                                E-mail
+                                {t('login.email')}
                             </label>
                             <Input
                                 id="email"
@@ -74,7 +78,7 @@ function Login() {
                                 htmlFor="password"
                                 className="block text-sm font-medium text-foreground"
                             >
-                                Senha
+                                {t('login.password')}
                             </label>
                             <Input
                                 id="password"
@@ -91,7 +95,7 @@ function Login() {
                             disabled={loading}
                             className="w-full"
                         >
-                            {loading ? 'Entrando...' : 'Entrar'}
+                            {loading ? t('login.signingIn') : t('login.signIn')}
                         </Button>
 
                         <div className="text-center">
@@ -99,7 +103,7 @@ function Login() {
                                 to="/esqueci-senha"
                                 className="text-sm hover:underline"
                             >
-                                Esqueci minha senha
+                                {t('login.forgotPassword')}
                             </Link>
                         </div>
                     </form>
@@ -112,17 +116,17 @@ function Login() {
                             id="demo-title"
                             className="font-medium text-foreground"
                         >
-                            Conhecer sem cadastro
+                            {t('login.demoTitle')}
                         </h2>
                         <p className="mt-1 text-muted-foreground">
-                            Conta demo com dados fictícios, somente leitura.
+                            {t('login.demoDescription')}
                         </p>
                         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-2 text-muted-foreground">
-                            <dt>E-mail:</dt>
+                            <dt>{t('login.demoEmail')}</dt>
                             <dd className="break-all font-mono">
                                 {DEMO_EMAIL}
                             </dd>
-                            <dt>Senha:</dt>
+                            <dt>{t('login.demoPassword')}</dt>
                             <dd className="font-mono">{DEMO_PASSWORD}</dd>
                         </dl>
                         <Button
@@ -132,15 +136,12 @@ function Login() {
                             className="mt-3 w-full"
                             onClick={() => enter(DEMO_EMAIL, DEMO_PASSWORD)}
                         >
-                            Entrar como demo
+                            {t('login.demoSignIn')}
                         </Button>
                     </section>
 
                     <p className="mt-4 text-center text-xs text-muted-foreground">
-                        Este projeto roda num servidor gratuito, que desliga
-                        quando fica sem uso. Por isso o primeiro acesso pode
-                        levar alguns segundos e, se der erro, é só tentar de
-                        novo; depois disso, tudo funciona normalmente.
+                        {t('login.freeServerNotice')}
                     </p>
                 </CardContent>
             </Card>

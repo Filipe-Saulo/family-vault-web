@@ -1,10 +1,11 @@
 import axios from 'axios'
 
+import i18n from '../i18n'
 import type { ApiErrorBody } from '../types/base-response'
 
 export function extractApiErrorMessage(
     error: unknown,
-    fallback = 'Erro ao processar a requisição',
+    fallback = i18n.t('errors.requestFailed'),
 ): string {
     if (!axios.isAxiosError<ApiErrorBody>(error)) {
         return fallback

@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
@@ -18,6 +19,7 @@ import {
     FormMessage,
 } from '../components/ui/form'
 import { Input } from '../components/ui/input'
+import { LanguageSelect } from '../components/ui/language-select'
 import { ThemeToggle } from '../components/ui/theme-toggle'
 import { useCountdown } from '../hooks/use-countdown'
 import { extractApiErrorMessage } from '../lib/api-error'
@@ -39,9 +41,8 @@ const emptyValues: ResetPasswordFormData = {
     passwordConfirm: '',
 }
 
-const SENT_MESSAGE = 'Se os dados estiverem corretos, você receberá um código.'
-
 function ForgotPassword() {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const [channel, setChannel] = useState<ResetChannel>('email')
     const [value, setValue] = useState('')
@@ -59,7 +60,7 @@ function ForgotPassword() {
         onSuccess: () => {
             start()
             setStep(2)
-            toast.success(SENT_MESSAGE)
+            toast.success(t('forgot.sent'))
         },
         onError: (error) => {
             toast.error(extractApiErrorMessage(error))
@@ -69,7 +70,7 @@ function ForgotPassword() {
     const reset = useMutation({
         mutationFn: passwordService.resetPassword,
         onSuccess: () => {
-            toast.success('Senha redefinida. Entre com a nova senha.')
+            toast.success(t('forgot.resetDone'))
             navigate('/login')
         },
         onError: (error) => {
@@ -91,13 +92,14 @@ function ForgotPassword() {
     return (
         <div className="flex items-center justify-center min-h-screen bg-background">
             <Card className="w-full max-w-md relative">
-                <div className="absolute right-4 top-4">
+                <div className="absolute right-4 top-4 flex items-center gap-1">
+                    <LanguageSelect />
                     <ThemeToggle />
                 </div>
 
                 <CardHeader>
                     <CardTitle className="text-2xl text-center">
-                        Esqueci minha senha
+                        {t('forgot.title')}
                     </CardTitle>
                 </CardHeader>
 
@@ -115,7 +117,7 @@ function ForgotPassword() {
                                     className="flex-1"
                                     onClick={() => changeChannel('sms')}
                                 >
-                                    SMS
+                                    {t('forgot.sms')}
                                 </Button>
                                 <Button
                                     type="button"
@@ -127,7 +129,7 @@ function ForgotPassword() {
                                     className="flex-1"
                                     onClick={() => changeChannel('email')}
                                 >
-                                    E-mail
+                                    {t('forgot.email')}
                                 </Button>
                             </div>
 
@@ -136,7 +138,9 @@ function ForgotPassword() {
                                     htmlFor="target"
                                     className="block text-sm font-medium text-foreground"
                                 >
-                                    {channel === 'sms' ? 'Telefone' : 'E-mail'}
+                                    {channel === 'sms'
+                                        ? t('forgot.phone')
+                                        : t('forgot.email')}
                                 </label>
                                 <Input
                                     id="target"
@@ -154,8 +158,8 @@ function ForgotPassword() {
                                 className="w-full"
                             >
                                 {forgot.isPending
-                                    ? 'Enviando...'
-                                    : 'Enviar código'}
+                                    ? t('forgot.sending')
+                                    : t('forgot.sendCode')}
                             </Button>
                         </form>
                     ) : (
@@ -170,7 +174,7 @@ function ForgotPassword() {
                                 className="space-y-4"
                             >
                                 <p className="text-sm text-muted-foreground">
-                                    {SENT_MESSAGE}
+                                    {t('forgot.sent')}
                                 </p>
 
                                 <FormField
@@ -178,7 +182,9 @@ function ForgotPassword() {
                                     name="code"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Código</FormLabel>
+                                            <FormLabel>
+                                                {t('forgot.code')}
+                                            </FormLabel>
                                             <FormControl>
                                                 <Input
                                                     autoComplete="one-time-code"
@@ -192,13 +198,13 @@ function ForgotPassword() {
                                 <PasswordField
                                     control={form.control}
                                     name="password"
-                                    label="Nova senha"
+                                    label={t('password.new')}
                                     autoComplete="new-password"
                                 />
                                 <PasswordField
                                     control={form.control}
                                     name="passwordConfirm"
-                                    label="Confirmar nova senha"
+                                    label={t('password.confirmNew')}
                                     autoComplete="new-password"
                                 />
 
@@ -208,8 +214,8 @@ function ForgotPassword() {
                                     className="w-full"
                                 >
                                     {reset.isPending
-                                        ? 'Salvando...'
-                                        : 'Redefinir senha'}
+                                        ? t('forgot.saving')
+                                        : t('forgot.reset')}
                                 </Button>
                                 <Button
                                     type="button"
@@ -226,7 +232,7 @@ function ForgotPassword() {
                                     className="w-full"
                                     onClick={() => setStep(1)}
                                 >
-                                    Trocar SMS/e-mail
+                                    {t('forgot.switchChannel')}
                                 </Button>
                             </form>
                         </Form>
@@ -234,7 +240,7 @@ function ForgotPassword() {
 
                     <div className="mt-4 text-center">
                         <Link to="/login" className="text-sm hover:underline">
-                            Voltar ao login
+                            {t('forgot.backToLogin')}
                         </Link>
                     </div>
                 </CardContent>

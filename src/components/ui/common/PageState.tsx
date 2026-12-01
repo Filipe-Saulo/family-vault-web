@@ -1,5 +1,6 @@
 import { Loader2 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { EmptyState } from './EmptyState'
 
@@ -21,12 +22,14 @@ export function PageState({
     isLoading,
     isError = false,
     isEmpty = false,
-    emptyTitle = 'Nenhum registro encontrado',
+    emptyTitle,
     emptyDescription,
     emptyAction,
     errorAction,
     children,
 }: PageStateProps) {
+    const { t } = useTranslation()
+
     if (isLoading) {
         return (
             <div className="flex justify-center py-16">
@@ -38,8 +41,8 @@ export function PageState({
     if (isError) {
         return (
             <EmptyState
-                title="Erro ao carregar dados"
-                description="Tente novamente."
+                title={t('common.loadError')}
+                description={t('common.tryAgainHint')}
                 action={errorAction}
             />
         )
@@ -48,7 +51,7 @@ export function PageState({
     if (isEmpty) {
         return (
             <EmptyState
-                title={emptyTitle}
+                title={emptyTitle ?? t('common.noRecords')}
                 description={emptyDescription}
                 action={emptyAction}
             />

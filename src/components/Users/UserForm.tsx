@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import {
     type CreateUserFormData,
@@ -39,6 +40,7 @@ export default function UserForm({
     onCancel,
     isLoading = false,
 }: UserFormProps) {
+    const { t } = useTranslation()
     const isEdit = Boolean(initialData)
 
     const form = useForm<CreateUserFormData>({
@@ -107,22 +109,28 @@ export default function UserForm({
                                 name="role"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Papel *</FormLabel>
+                                        <FormLabel>
+                                            {t('users.form.role')}
+                                        </FormLabel>
                                         <Select
                                             value={field.value}
                                             onValueChange={field.onChange}
                                         >
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Selecione o papel" />
+                                                    <SelectValue
+                                                        placeholder={t(
+                                                            'users.form.rolePlaceholder',
+                                                        )}
+                                                    />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
                                                 <SelectItem value="Administrator">
-                                                    Administrador
+                                                    {t('roles.Administrator')}
                                                 </SelectItem>
                                                 <SelectItem value="User">
-                                                    Usuário
+                                                    {t('roles.User')}
                                                 </SelectItem>
                                             </SelectContent>
                                         </Select>
@@ -138,11 +146,15 @@ export default function UserForm({
                                 name="email"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>E-mail *</FormLabel>
+                                        <FormLabel>
+                                            {t('users.form.email')}
+                                        </FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="email"
-                                                placeholder="nome@exemplo.com"
+                                                placeholder={t(
+                                                    'users.form.emailPlaceholder',
+                                                )}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -158,7 +170,9 @@ export default function UserForm({
                                 name="phoneNumber"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Telefone *</FormLabel>
+                                        <FormLabel>
+                                            {t('users.form.phone')}
+                                        </FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="tel"
@@ -177,7 +191,7 @@ export default function UserForm({
                             name="age"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Idade *</FormLabel>
+                                    <FormLabel>{t('users.form.age')}</FormLabel>
                                     <FormControl>
                                         <Input
                                             type="number"
@@ -197,9 +211,16 @@ export default function UserForm({
                             name="firstName"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Primeiro Nome *</FormLabel>
+                                    <FormLabel>
+                                        {t('users.form.firstName')}
+                                    </FormLabel>
                                     <FormControl>
-                                        <Input placeholder="João" {...field} />
+                                        <Input
+                                            placeholder={t(
+                                                'users.form.firstNamePlaceholder',
+                                            )}
+                                            {...field}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -211,9 +232,16 @@ export default function UserForm({
                             name="lastName"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Sobrenome *</FormLabel>
+                                    <FormLabel>
+                                        {t('users.form.lastName')}
+                                    </FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Silva" {...field} />
+                                        <Input
+                                            placeholder={t(
+                                                'users.form.lastNamePlaceholder',
+                                            )}
+                                            {...field}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -227,11 +255,15 @@ export default function UserForm({
                                     name="password"
                                     render={({ field }) => (
                                         <FormItem>
-                                            <FormLabel>Senha *</FormLabel>
+                                            <FormLabel>
+                                                {t('users.form.password')}
+                                            </FormLabel>
                                             <FormControl>
                                                 <Input
                                                     type="password"
-                                                    placeholder="Digite uma senha forte"
+                                                    placeholder={t(
+                                                        'users.form.passwordPlaceholder',
+                                                    )}
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -239,7 +271,9 @@ export default function UserForm({
                                             {password && (
                                                 <div className="mt-2 text-xs text-muted-foreground">
                                                     <p className="font-medium mb-1">
-                                                        Requisitos da senha:
+                                                        {t(
+                                                            'users.form.requirements',
+                                                        )}
                                                     </p>
                                                     <ul className="space-y-1">
                                                         <li
@@ -251,7 +285,9 @@ export default function UserForm({
                                                                     ? '✓'
                                                                     : '✗'}
                                                             </span>
-                                                            Mínimo 6 caracteres
+                                                            {t(
+                                                                'users.form.reqLength',
+                                                            )}
                                                         </li>
                                                         <li
                                                             className={`flex items-center ${/[A-Z]/.test(password) ? 'text-green-600' : 'text-red-600'}`}
@@ -263,8 +299,9 @@ export default function UserForm({
                                                                     ? '✓'
                                                                     : '✗'}
                                                             </span>
-                                                            Pelo menos uma letra
-                                                            maiúscula
+                                                            {t(
+                                                                'users.form.reqUpper',
+                                                            )}
                                                         </li>
                                                         <li
                                                             className={`flex items-center ${/[a-z]/.test(password) ? 'text-green-600' : 'text-red-600'}`}
@@ -276,8 +313,9 @@ export default function UserForm({
                                                                     ? '✓'
                                                                     : '✗'}
                                                             </span>
-                                                            Pelo menos uma letra
-                                                            minúscula
+                                                            {t(
+                                                                'users.form.reqLower',
+                                                            )}
                                                         </li>
                                                         <li
                                                             className={`flex items-center ${/\d/.test(password) ? 'text-green-600' : 'text-red-600'}`}
@@ -289,7 +327,9 @@ export default function UserForm({
                                                                     ? '✓'
                                                                     : '✗'}
                                                             </span>
-                                                            Pelo menos um número
+                                                            {t(
+                                                                'users.form.reqNumber',
+                                                            )}
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -304,12 +344,16 @@ export default function UserForm({
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel>
-                                                Confirmar Senha *
+                                                {t(
+                                                    'users.form.passwordConfirm',
+                                                )}
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
                                                     type="password"
-                                                    placeholder="Digite novamente a senha"
+                                                    placeholder={t(
+                                                        'users.form.passwordConfirmPlaceholder',
+                                                    )}
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -324,7 +368,9 @@ export default function UserForm({
                     <FormActions
                         onCancel={onCancel}
                         onSubmitLabel={
-                            isEdit ? 'Salvar Alterações' : 'Cadastrar Usuário'
+                            isEdit
+                                ? t('users.form.saveChanges')
+                                : t('users.newTitle')
                         }
                         isSubmitting={isLoading}
                         submitDisabled={!form.formState.isValid}

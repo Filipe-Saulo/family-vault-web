@@ -1,14 +1,16 @@
 import { z } from 'zod'
 
+import { zodMessage as zm } from '../i18n'
+
 export const createCategorySchema = z.object({
     description: z
         .string()
-        .min(3, 'Descrição deve ter no mínimo 3 caracteres')
-        .max(100, 'Descrição deve ter no máximo 100 caracteres')
+        .min(3, zm('validation.descMin3'))
+        .max(100, zm('validation.descMax100'))
         .trim(),
     categoryPurposeId: z.coerce
         .number()
-        .positive('Finalidade da categoria é obrigatória'),
+        .positive(zm('validation.purposeRequired')),
 })
 
 export type CreateCategoryFormData = z.infer<typeof createCategorySchema>

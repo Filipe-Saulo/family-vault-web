@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import {
     type CreateCategoryFormData,
@@ -42,6 +43,7 @@ export default function CategoryForm({
     onCancel,
     isLoading = false,
 }: CategoryFormProps) {
+    const { t } = useTranslation()
     const isEdit = Boolean(initialData)
 
     const form = useForm<CreateCategoryFormData>({
@@ -96,10 +98,14 @@ export default function CategoryForm({
                             name="description"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Descrição *</FormLabel>
+                                    <FormLabel>
+                                        {t('categories.form.description')}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder="Ex: Alimentação, Transporte, Lazer..."
+                                            placeholder={t(
+                                                'categories.form.descriptionPlaceholder',
+                                            )}
                                             {...field}
                                         />
                                     </FormControl>
@@ -114,7 +120,9 @@ export default function CategoryForm({
                             name="categoryPurposeId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Finalidade *</FormLabel>
+                                    <FormLabel>
+                                        {t('categories.form.purpose')}
+                                    </FormLabel>
                                     <Select
                                         value={
                                             field.value
@@ -128,7 +136,11 @@ export default function CategoryForm({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Selecione a finalidade" />
+                                                <SelectValue
+                                                    placeholder={t(
+                                                        'categories.form.purposePlaceholder',
+                                                    )}
+                                                />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -155,27 +167,33 @@ export default function CategoryForm({
                     {/* Preview / Info */}
                     <Card>
                         <CardHeader>
-                            <CardTitle>Informações da Categoria</CardTitle>
+                            <CardTitle>
+                                {t('categories.form.infoTitle')}
+                            </CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-4">
                             <InfoRow
-                                label="Descrição"
-                                value={description || 'Não informada'}
-                            />
-                            <InfoRow
-                                label="Finalidade"
+                                label={t('categories.descriptionLabel')}
                                 value={
-                                    selectedPurpose?.name || 'Não selecionada'
+                                    description ||
+                                    t('categories.form.notInformed')
                                 }
                             />
                             <InfoRow
-                                label="Disponível para"
+                                label={t('categories.purpose')}
+                                value={
+                                    selectedPurpose?.name ||
+                                    t('categories.form.notSelected')
+                                }
+                            />
+                            <InfoRow
+                                label={t('categories.form.availableFor')}
                                 value={
                                     // categoria criada pelo admin é global; a
                                     // pessoal é de quem a criou no app
                                     !initialData || initialData.isGlobal
-                                        ? 'Todos os usuários (global)'
-                                        : 'Só o usuário que a criou (pessoal)'
+                                        ? t('categories.form.availableGlobal')
+                                        : t('categories.form.availablePersonal')
                                 }
                             />
                         </CardContent>
@@ -185,7 +203,9 @@ export default function CategoryForm({
                     <FormActions
                         onCancel={onCancel}
                         onSubmitLabel={
-                            isEdit ? 'Salvar Alterações' : 'Salvar Categoria'
+                            isEdit
+                                ? t('categories.form.saveChanges')
+                                : t('categories.form.saveNew')
                         }
                         isSubmitting={isLoading}
                         submitDisabled={!form.formState.isValid}

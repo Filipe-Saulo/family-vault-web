@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useMemo } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 
 import { formatCurrency, parseCurrencyInput } from '../../lib/currency'
 import { todayLocalISO } from '../../lib/date'
@@ -53,6 +54,7 @@ export default function TransactionForm({
     onCancel,
     isLoading = false,
 }: TransactionFormProps) {
+    const { t: tr } = useTranslation()
     const isEdit = Boolean(initialData)
 
     const { data: categoriesData, isLoading: categoriesLoading } = useQuery({
@@ -167,7 +169,9 @@ export default function TransactionForm({
                                 name="userId"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Usuário *</FormLabel>
+                                        <FormLabel>
+                                            {tr('transactions.form.user')}
+                                        </FormLabel>
                                         <Select
                                             value={field.value ?? ''}
                                             onValueChange={field.onChange}
@@ -175,7 +179,11 @@ export default function TransactionForm({
                                         >
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Selecione o usuário" />
+                                                    <SelectValue
+                                                        placeholder={tr(
+                                                            'transactions.form.userPlaceholder',
+                                                        )}
+                                                    />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
@@ -201,7 +209,9 @@ export default function TransactionForm({
                             name="transactionTypeId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Tipo *</FormLabel>
+                                    <FormLabel>
+                                        {tr('transactions.form.type')}
+                                    </FormLabel>
                                     <Select
                                         value={
                                             field.value
@@ -244,7 +254,11 @@ export default function TransactionForm({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Selecione o tipo" />
+                                                <SelectValue
+                                                    placeholder={tr(
+                                                        'transactions.form.typePlaceholder',
+                                                    )}
+                                                />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -271,10 +285,14 @@ export default function TransactionForm({
                             name="description"
                             render={({ field }) => (
                                 <FormItem className="md:col-span-2">
-                                    <FormLabel>Descrição *</FormLabel>
+                                    <FormLabel>
+                                        {tr('transactions.form.description')}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder="Ex: Supermercado, Conta de luz..."
+                                            placeholder={tr(
+                                                'transactions.form.descriptionPlaceholder',
+                                            )}
                                             {...field}
                                         />
                                     </FormControl>
@@ -289,11 +307,13 @@ export default function TransactionForm({
                             name="amount"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Valor (R$) *</FormLabel>
+                                    <FormLabel>
+                                        {tr('transactions.form.amount')}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
                                             inputMode="numeric"
-                                            placeholder="R$ 0,00"
+                                            placeholder={formatCurrency(0)}
                                             name={field.name}
                                             ref={field.ref}
                                             onBlur={field.onBlur}
@@ -324,7 +344,9 @@ export default function TransactionForm({
                             name="transactionDate"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Data *</FormLabel>
+                                    <FormLabel>
+                                        {tr('transactions.form.date')}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input type="date" {...field} />
                                     </FormControl>
@@ -339,7 +361,9 @@ export default function TransactionForm({
                             name="categoryId"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Categoria *</FormLabel>
+                                    <FormLabel>
+                                        {tr('transactions.form.category')}
+                                    </FormLabel>
                                     <Select
                                         value={
                                             field.value
@@ -353,7 +377,11 @@ export default function TransactionForm({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Selecione a categoria" />
+                                                <SelectValue
+                                                    placeholder={tr(
+                                                        'transactions.form.categoryPlaceholder',
+                                                    )}
+                                                />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -382,7 +410,9 @@ export default function TransactionForm({
                     <FormActions
                         onCancel={onCancel}
                         onSubmitLabel={
-                            isEdit ? 'Salvar Alterações' : 'Salvar Transação'
+                            isEdit
+                                ? tr('transactions.form.saveChanges')
+                                : tr('transactions.form.saveNew')
                         }
                         isSubmitting={isLoading}
                         submitDisabled={!form.formState.isValid}

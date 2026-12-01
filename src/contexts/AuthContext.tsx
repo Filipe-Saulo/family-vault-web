@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
 import { setOnSessionExpired } from '../api'
+import i18n from '../i18n'
 import { extractApiErrorMessage } from '../lib/api-error'
 import {
     type DecodedToken,
@@ -86,7 +87,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         setOnSessionExpired(() => {
             void endSession()
-            toast.error('Sessão expirada. Faça login novamente.')
+            toast.error(i18n.t('auth.sessionExpired'))
         })
         return () => setOnSessionExpired(null)
     }, [endSession])
@@ -114,7 +115,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
                 // o cookie de refresh já foi emitido: encerra no backend
                 localStorage.setItem('token', receivedToken)
                 await endSession()
-                toast.error(res.message ?? 'Sem permissão')
+                toast.error(res.message ?? i18n.t('errors.noPermission'))
                 throw new NotAdminError()
             }
 
@@ -132,7 +133,7 @@ function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     async function logout(showToast = false) {
-        await endSession(showToast ? 'Logout realizado com sucesso' : undefined)
+        await endSession(showToast ? i18n.t('auth.logoutSuccess') : undefined)
     }
 
     return (

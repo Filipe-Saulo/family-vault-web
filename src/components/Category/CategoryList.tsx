@@ -1,4 +1,5 @@
 import { Loader2, Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { formatDateTime } from '../../lib/date'
 import { hasPermission, hasRole } from '../../lib/permissions'
@@ -33,6 +34,7 @@ export function CategoryList({
     roles,
     permissions,
 }: CategoryListProps) {
+    const { t } = useTranslation()
     const canModify =
         hasRole(roles, 'Administrator') ||
         hasPermission(permissions, 'ManageCategories')
@@ -43,10 +45,14 @@ export function CategoryList({
                 <TableHeader>
                     <TableRow>
                         <TableHead>ID</TableHead>
-                        <TableHead>Descrição</TableHead>
-                        <TableHead>Finalidade</TableHead>
-                        <TableHead>Criada em</TableHead>
-                        <TableHead className="text-right">Ações</TableHead>
+                        <TableHead>
+                            {t('categories.descriptionLabel')}
+                        </TableHead>
+                        <TableHead>{t('categories.purpose')}</TableHead>
+                        <TableHead>{t('categories.createdAt')}</TableHead>
+                        <TableHead className="text-right">
+                            {t('common.actions')}
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
 
@@ -61,7 +67,7 @@ export function CategoryList({
                                 {category.description}
                                 {category.isGlobal && (
                                     <Badge variant="outline" className="ml-2">
-                                        Global
+                                        {t('categories.global')}
                                     </Badge>
                                 )}
                             </TableCell>
@@ -87,13 +93,15 @@ export function CategoryList({
                                             }
                                         >
                                             <Pencil className="mr-2 h-4 w-4" />
-                                            Editar
+                                            {t('common.edit')}
                                         </Button>
 
                                         <ConfirmDialog
-                                            title="Excluir categoria"
-                                            description="Essa ação não pode ser desfeita."
-                                            confirmLabel="Excluir"
+                                            title={t('categories.deleteTitle')}
+                                            description={t(
+                                                'common.irreversible',
+                                            )}
+                                            confirmLabel={t('common.delete')}
                                             onConfirm={() =>
                                                 onDeleteCategory(
                                                     category.categoryId,
@@ -113,7 +121,7 @@ export function CategoryList({
                                                     ) : (
                                                         <Trash2 className="mr-2 h-4 w-4" />
                                                     )}
-                                                    Excluir
+                                                    {t('common.delete')}
                                                 </Button>
                                             }
                                         />

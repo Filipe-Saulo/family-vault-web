@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Filter, Loader2, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { AppShell } from '../components/AppShell'
 import CategoryForm from '../components/Category/CategoryForm'
@@ -18,6 +19,7 @@ import { categoriesService } from '../services/category/category-service'
 import type { ICategory, ICategoryQueryRequest } from '../types/category'
 
 function Category() {
+    const { t } = useTranslation()
     const { roles, permissions } = useAuth()
     const [showForm, setShowForm] = useState(false)
     const [editingCategory, setEditingCategory] = useState<ICategory | null>(
@@ -49,9 +51,9 @@ function Category() {
     } = useCrudMutations({
         service: categoriesService,
         messages: {
-            created: 'Categoria criada com sucesso',
-            updated: 'Categoria atualizada com sucesso',
-            deleted: 'Categoria excluída com sucesso',
+            created: t('categories.created'),
+            updated: t('categories.updated'),
+            deleted: t('categories.deleted'),
         },
         invalidate: [queryKeys.categories.all, queryKeys.dashboard.all],
         // a categoria vem embutida em cada transação
@@ -122,16 +124,16 @@ function Category() {
                     title={
                         showForm
                             ? editingCategory
-                                ? 'Editar Categoria'
-                                : 'Nova Categoria'
-                            : 'Categorias'
+                                ? t('categories.editTitle')
+                                : t('categories.newTitle')
+                            : t('categories.title')
                     }
                     description={
                         showForm
                             ? editingCategory
-                                ? 'Atualize os dados da categoria'
-                                : 'Cadastre uma nova categoria'
-                            : 'Gerencie todas as categorias do sistema'
+                                ? t('categories.editDescription')
+                                : t('categories.newDescription')
+                            : t('categories.description')
                     }
                     onBack={showForm ? handleBackToList : undefined}
                     backDisabled={isSaving}
@@ -145,7 +147,7 @@ function Category() {
                                     }
                                 >
                                     <Filter className="mr-2 h-4 w-4" />
-                                    Filtros
+                                    {t('common.filters')}
                                 </Button>
 
                                 <Button
@@ -157,7 +159,7 @@ function Category() {
                                     ) : (
                                         <Plus className="mr-2 h-4 w-4" />
                                     )}
-                                    Nova Categoria
+                                    {t('categories.newTitle')}
                                 </Button>
                             </>
                         )
@@ -168,7 +170,7 @@ function Category() {
                 {!showForm && showFilterPanel && (
                     <div className="border-b p-4 bg-muted/30">
                         <FilterPanel
-                            title="Filtrar categorias"
+                            title={t('categories.filterTitle')}
                             searchValue={searchTerm}
                             onSearchValueChange={setSearchTerm}
                             onSearch={handleApplySearch}
@@ -192,12 +194,12 @@ function Category() {
                             isLoading={isLoading}
                             isError={!!error}
                             isEmpty={categories.length === 0}
-                            emptyTitle="Nenhuma categoria encontrada"
-                            emptyDescription="Tente ajustar os filtros ou cadastrar uma nova categoria."
+                            emptyTitle={t('categories.emptyTitle')}
+                            emptyDescription={t('categories.emptyDescription')}
                             emptyAction={
                                 <Button onClick={handleAddCategory}>
                                     <Plus className="mr-2 h-4 w-4" />
-                                    Nova Categoria
+                                    {t('categories.newTitle')}
                                 </Button>
                             }
                             errorAction={
@@ -205,7 +207,7 @@ function Category() {
                                     variant="outline"
                                     onClick={() => refetch()}
                                 >
-                                    Tentar novamente
+                                    {t('common.tryAgain')}
                                 </Button>
                             }
                         >
@@ -224,7 +226,7 @@ function Category() {
                                     pageSize={pagingInfo.pageSize}
                                     totalCount={pagingInfo.totalCount}
                                     itemCount={categories.length}
-                                    itemLabel="categorias"
+                                    itemLabel={t('categories.itemLabel')}
                                     onPageChange={handlePageChange}
                                 />
                             )}

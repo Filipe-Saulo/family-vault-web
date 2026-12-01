@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Filter, Loader2, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { AppShell } from '../components/AppShell'
 import { SetUserPasswordDialog } from '../components/Password/SetUserPasswordDialog'
@@ -20,6 +21,7 @@ import { usersService } from '../services/users/users-service'
 import type { IUser, IUserQueryRequest } from '../types/users'
 
 function Users() {
+    const { t } = useTranslation()
     const { userId, roles } = useAuth()
     const [passwordUser, setPasswordUser] = useState<IUser | null>(null)
     const [roleUser, setRoleUser] = useState<IUser | null>(null)
@@ -49,9 +51,9 @@ function Users() {
     } = useCrudMutations({
         service: usersService,
         messages: {
-            created: 'Usuário cadastrado com sucesso',
-            updated: 'Usuário atualizado com sucesso',
-            deleted: 'Usuário excluído com sucesso',
+            created: t('users.created'),
+            updated: t('users.updated'),
+            deleted: t('users.deleted'),
         },
         invalidate: [queryKeys.users.all],
         onSaved: () => handleBackToList(),
@@ -123,16 +125,16 @@ function Users() {
                     title={
                         showForm
                             ? editingUser
-                                ? 'Editar Usuário'
-                                : 'Cadastrar Usuário'
-                            : 'Usuários'
+                                ? t('users.editTitle')
+                                : t('users.newTitle')
+                            : t('users.title')
                     }
                     description={
                         showForm
                             ? editingUser
-                                ? 'Atualize os dados do usuário'
-                                : 'Preencha os dados do novo usuário'
-                            : 'Gerencie os usuários do sistema'
+                                ? t('users.editDescription')
+                                : t('users.newDescription')
+                            : t('users.description')
                     }
                     onBack={showForm ? handleBackToList : undefined}
                     backDisabled={isSaving}
@@ -146,7 +148,7 @@ function Users() {
                                     }
                                 >
                                     <Filter className="mr-2 h-4 w-4" />
-                                    Filtros
+                                    {t('common.filters')}
                                 </Button>
 
                                 <Button
@@ -158,7 +160,7 @@ function Users() {
                                     ) : (
                                         <Plus className="mr-2 h-4 w-4" />
                                     )}
-                                    Adicionar Usuário
+                                    {t('users.add')}
                                 </Button>
                             </>
                         )
@@ -168,7 +170,7 @@ function Users() {
                 {!showForm && showFilterPanel && (
                     <div className="border-b p-4 bg-muted/30">
                         <FilterPanel
-                            title="Filtrar usuários"
+                            title={t('users.filterTitle')}
                             searchValue={searchTerm}
                             onSearchValueChange={setSearchTerm}
                             onSearch={handleApplySearch}
@@ -191,12 +193,12 @@ function Users() {
                             isLoading={isLoading}
                             isError={!!error}
                             isEmpty={users.length === 0}
-                            emptyTitle="Nenhum usuário encontrado"
-                            emptyDescription="Tente ajustar os filtros ou cadastrar um novo usuário."
+                            emptyTitle={t('users.emptyTitle')}
+                            emptyDescription={t('users.emptyDescription')}
                             emptyAction={
                                 <Button onClick={handleAddUser}>
                                     <Plus className="mr-2 h-4 w-4" />
-                                    Adicionar Usuário
+                                    {t('users.add')}
                                 </Button>
                             }
                             errorAction={
@@ -204,7 +206,7 @@ function Users() {
                                     variant="outline"
                                     onClick={() => refetch()}
                                 >
-                                    Tentar novamente
+                                    {t('common.tryAgain')}
                                 </Button>
                             }
                         >
@@ -225,7 +227,7 @@ function Users() {
                                     pageSize={pagingInfo.pageSize}
                                     totalCount={pagingInfo.totalCount}
                                     itemCount={users.length}
-                                    itemLabel="usuários"
+                                    itemLabel={t('users.itemLabel')}
                                     onPageChange={handlePageChange}
                                 />
                             )}

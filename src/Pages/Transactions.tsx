@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Filter, Loader2, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { AppShell } from '../components/AppShell'
 import TransactionForm from '../components/Transactions/TransactionForm'
@@ -21,6 +22,7 @@ import type {
 } from '../types/transaction'
 
 function Transactions() {
+    const { t } = useTranslation()
     const { userId, roles, permissions } = useAuth()
     const [showForm, setShowForm] = useState(false)
     const [editingTransaction, setEditingTransaction] =
@@ -49,9 +51,9 @@ function Transactions() {
     } = useCrudMutations({
         service: transactionsService,
         messages: {
-            created: 'Transação criada com sucesso',
-            updated: 'Transação atualizada',
-            deleted: 'Transação excluída',
+            created: t('transactions.created'),
+            updated: t('transactions.updated'),
+            deleted: t('transactions.deleted'),
         },
         invalidate: [queryKeys.transactions.all, queryKeys.dashboard.all],
         onSaved: () => handleBackToList(),
@@ -114,16 +116,16 @@ function Transactions() {
                     title={
                         showForm
                             ? editingTransaction
-                                ? 'Editar Transação'
-                                : 'Nova Transação'
-                            : 'Transações'
+                                ? t('transactions.editTitle')
+                                : t('transactions.newTitle')
+                            : t('transactions.title')
                     }
                     description={
                         showForm
                             ? editingTransaction
-                                ? 'Atualize os dados da transação'
-                                : 'Registre uma nova transação'
-                            : 'Gerencie todas as transações financeiras'
+                                ? t('transactions.editDescription')
+                                : t('transactions.newDescription')
+                            : t('transactions.description')
                     }
                     onBack={showForm ? handleBackToList : undefined}
                     backDisabled={isSaving}
@@ -137,7 +139,7 @@ function Transactions() {
                                     }
                                 >
                                     <Filter className="mr-2 h-4 w-4" />
-                                    Filtros
+                                    {t('common.filters')}
                                 </Button>
 
                                 <Button
@@ -149,7 +151,7 @@ function Transactions() {
                                     ) : (
                                         <Plus className="mr-2 h-4 w-4" />
                                     )}
-                                    Nova Transação
+                                    {t('transactions.newTitle')}
                                 </Button>
                             </>
                         )
@@ -159,7 +161,7 @@ function Transactions() {
                 {!showForm && showFilterPanel && (
                     <div className="border-b p-4 bg-muted/30">
                         <FilterPanel
-                            title="Filtrar transações"
+                            title={t('transactions.filterTitle')}
                             searchValue={searchTerm}
                             onSearchValueChange={setSearchTerm}
                             onSearch={handleApplySearch}
@@ -182,12 +184,14 @@ function Transactions() {
                             isLoading={isLoading}
                             isError={!!error}
                             isEmpty={transactions.length === 0}
-                            emptyTitle="Nenhuma transação encontrada"
-                            emptyDescription="Tente ajustar os filtros ou registrar uma nova transação."
+                            emptyTitle={t('transactions.emptyTitle')}
+                            emptyDescription={t(
+                                'transactions.emptyDescription',
+                            )}
                             emptyAction={
                                 <Button onClick={handleAddTransaction}>
                                     <Plus className="mr-2 h-4 w-4" />
-                                    Nova Transação
+                                    {t('transactions.newTitle')}
                                 </Button>
                             }
                             errorAction={
@@ -195,7 +199,7 @@ function Transactions() {
                                     variant="outline"
                                     onClick={() => refetch()}
                                 >
-                                    Tentar novamente
+                                    {t('common.tryAgain')}
                                 </Button>
                             }
                         >
@@ -215,7 +219,7 @@ function Transactions() {
                                     pageSize={pagingInfo.pageSize}
                                     totalCount={pagingInfo.totalCount}
                                     itemCount={transactions.length}
-                                    itemLabel="transações"
+                                    itemLabel={t('transactions.itemLabel')}
                                     onPageChange={handlePageChange}
                                 />
                             )}
