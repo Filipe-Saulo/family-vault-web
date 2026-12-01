@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 
+import logo from '../assets/logo.png'
 import { useAuth } from '../contexts/AuthContext'
 import { ChangePasswordDialog } from './Password/ChangePasswordDialog'
 import { ThemeToggle } from './ui/theme-toggle'
@@ -23,7 +24,10 @@ export function AppShell({ children }: AppShellProps) {
         <div className="min-h-screen md:h-screen flex flex-col md:flex-row bg-background">
             {/* Sidebar: 20% no desktop; empilhada no topo no mobile */}
             <aside className="w-full md:w-1/5 bg-sidebar text-sidebar-foreground border-sidebar-border border-b md:border-b-0 md:border-r p-4 flex flex-col">
-                <h1 className="text-lg font-bold mb-3 md:mb-6">Family Vault</h1>
+                <h1 className="text-lg font-bold mb-3 md:mb-6 flex items-center gap-2">
+                    <img src={logo} alt="" className="size-7" />
+                    Family Vault
+                </h1>
 
                 <nav
                     aria-label="Navegação principal"

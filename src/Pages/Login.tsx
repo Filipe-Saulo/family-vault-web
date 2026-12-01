@@ -2,6 +2,7 @@ import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
+import logo from '../assets/logo.png'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { Input } from '../components/ui/input'
@@ -43,7 +44,8 @@ function Login() {
                 </div>
 
                 <CardHeader>
-                    <CardTitle className="text-2xl text-center">
+                    <CardTitle className="text-2xl flex items-center justify-center gap-2">
+                        <img src={logo} alt="" className="size-10" />
                         Family Vault
                     </CardTitle>
                 </CardHeader>
@@ -133,6 +135,13 @@ function Login() {
                             Entrar como demo
                         </Button>
                     </section>
+
+                    <p className="mt-4 text-center text-xs text-muted-foreground">
+                        Este projeto roda num servidor gratuito, que desliga
+                        quando fica sem uso. Por isso o primeiro acesso pode
+                        levar alguns segundos e, se der erro, é só tentar de
+                        novo; depois disso, tudo funciona normalmente.
+                    </p>
                 </CardContent>
             </Card>
         </div>
