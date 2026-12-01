@@ -264,5 +264,9 @@
         "lastNameMax": "Sobrenome deve ter no máximo 70 caracteres",
         "emailRequiredAdmin": "E-mail é obrigatório para Administrador",
         "phoneRequiredUser": "Telefone é obrigatório para Usuário"
+    },
+    "kind": {
+        "1": "Despesa",
+        "2": "Receita"
     }
 }

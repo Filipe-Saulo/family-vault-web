@@ -79,7 +79,14 @@ export default function TransactionList({
                             <TableCell>
                                 <div>{transaction.category.description}</div>
                                 <div className="text-xs text-muted-foreground">
-                                    {transaction.category.purpose.name}
+                                    {t(
+                                        `kind.${transaction.category.purpose.code}`,
+                                        {
+                                            defaultValue:
+                                                transaction.category.purpose
+                                                    .name,
+                                        },
+                                    )}
                                 </div>
                             </TableCell>
 

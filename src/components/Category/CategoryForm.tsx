@@ -153,7 +153,10 @@ export default function CategoryForm({
                                                         purpose.categoryPurposeId,
                                                     )}
                                                 >
-                                                    {purpose.name}
+                                                    {t(`kind.${purpose.code}`, {
+                                                        defaultValue:
+                                                            purpose.name,
+                                                    })}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>

@@ -269,7 +269,9 @@ export default function TransactionForm({
                                                         type.transactionTypeId,
                                                     )}
                                                 >
-                                                    {type.name}
+                                                    {tr(`kind.${type.code}`, {
+                                                        defaultValue: type.name,
+                                                    })}
                                                 </SelectItem>
                                             ))}
                                         </SelectContent>
