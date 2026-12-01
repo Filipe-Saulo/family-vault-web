@@ -4,11 +4,13 @@ Painel web (SPA) do sistema **Family Vault**, para gerenciar transações financ
 
 Faz parte de um sistema de três repositórios: [API](https://github.com/Filipe-Saulo/Family-Vault-Api) (.NET 8, dona dos dados e das regras), este painel web e o [app mobile](https://github.com/Filipe-Saulo/family-vault-app) (Expo).
 
+**No ar:** [familyvault.filipesaulo.com.br](https://familyvault.filipesaulo.com.br) — conta demo pública, somente leitura: `demo@familyvault.filipesaulo.com.br` / `Demo@Vault2026` (também na tela de login). Roda num servidor gratuito que desliga sem uso, então o primeiro acesso pode levar alguns segundos.
+
 ```mermaid
 flowchart LR
     App["App (Expo)"] -->|"/app/*"| API["API (.NET 8)"]
     Web["Web (React)"] -->|"/web/*"| API
-    API --> DB[("MySQL")]
+    API --> DB[("SQL Server")]
 ```
 
 ## ✨ Destaques técnicos
@@ -18,7 +20,7 @@ flowchart LR
 - **Proxy de dev do Vite** para que o cookie de refresh (`HttpOnly`, `SameSite=Lax`) seja first-party
 - **CRUD com hook comum** (`useCrudMutations`): toasts e invalidação de cache em um só lugar
 - Formulários tipados com react-hook-form + zod
-- **Vitest com 76 testes**
+- **Vitest com 113 testes**
 
 ---
 
