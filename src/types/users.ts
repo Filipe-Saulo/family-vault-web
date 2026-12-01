@@ -18,7 +18,7 @@ export interface IUser {
     fullName: string
     phoneNumber: string | null
     email: string | null
-    age: number
+    age: number | null // null: conta criada pelo Google, idade ainda não informada
     role: UserRole | null
 }
 

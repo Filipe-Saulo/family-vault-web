@@ -85,7 +85,9 @@ export default function UserList({
                             <TableCell>{user.email || '-'}</TableCell>
 
                             <TableCell>
-                                {t('users.years', { age: user.age })}
+                                {user.age == null
+                                    ? '-'
+                                    : t('users.years', { age: user.age })}
                             </TableCell>
 
                             <TableCell>

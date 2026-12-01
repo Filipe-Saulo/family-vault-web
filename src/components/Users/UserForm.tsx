@@ -73,7 +73,8 @@ export default function UserForm({
                 email: initialData.email ?? '',
                 firstName: initialData.firstName,
                 lastName: initialData.lastName,
-                age: initialData.age,
+                // sem idade (conta do Google): campo vazio, que o schema recusa como obrigatório
+                age: initialData.age ?? ('' as unknown as number),
                 password: '',
                 passwordConfirm: '',
             })
