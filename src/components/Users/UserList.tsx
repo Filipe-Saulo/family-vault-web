@@ -1,7 +1,8 @@
 import { KeyRound, Loader2, Pencil, Trash2, UserCog } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { hasRole } from '../../lib/permissions'
-import type { IUser, UserRole } from '../../types/users'
+import type { IUser } from '../../types/users'
 import { Button } from '../ui/button'
 import { ConfirmDialog } from '../ui/common/ConfirmDialog'
 import {
@@ -12,11 +13,6 @@ import {
     TableHeader,
     TableRow,
 } from '../ui/table'
-
-const ROLE_LABELS: Record<UserRole, string> = {
-    Administrator: 'Administrador',
-    User: 'Usuário',
-}
 
 interface UserListProps {
     users: IUser[]
@@ -40,6 +36,8 @@ export default function UserList({
     currentUserId,
     roles,
 }: UserListProps) {
+    const { t } = useTranslation()
+
     const canModify = (user: IUser) =>
         hasRole(roles, 'Administrator') || user.userId === currentUserId
 
@@ -61,12 +59,14 @@ export default function UserList({
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>Nome</TableHead>
-                        <TableHead>Telefone</TableHead>
-                        <TableHead>Email</TableHead>
-                        <TableHead>Idade</TableHead>
-                        <TableHead>Papel</TableHead>
-                        <TableHead className="text-right">Ações</TableHead>
+                        <TableHead>{t('users.name')}</TableHead>
+                        <TableHead>{t('users.phone')}</TableHead>
+                        <TableHead>{t('users.email')}</TableHead>
+                        <TableHead>{t('users.age')}</TableHead>
+                        <TableHead>{t('users.role')}</TableHead>
+                        <TableHead className="text-right">
+                            {t('common.actions')}
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
 
@@ -84,10 +84,12 @@ export default function UserList({
 
                             <TableCell>{user.email || '-'}</TableCell>
 
-                            <TableCell>{user.age} anos</TableCell>
+                            <TableCell>
+                                {t('users.years', { age: user.age })}
+                            </TableCell>
 
                             <TableCell>
-                                {user.role ? ROLE_LABELS[user.role] : '-'}
+                                {user.role ? t(`roles.${user.role}`) : '-'}
                             </TableCell>
 
                             <TableCell className="text-right">
@@ -99,7 +101,7 @@ export default function UserList({
                                             onClick={() => onEditUser(user)}
                                         >
                                             <Pencil className="mr-2 h-4 w-4" />
-                                            Editar
+                                            {t('common.edit')}
                                         </Button>
 
                                         {hasRole(roles, 'Administrator') &&
@@ -112,7 +114,7 @@ export default function UserList({
                                                     }
                                                 >
                                                     <UserCog className="mr-2 h-4 w-4" />
-                                                    Alterar papel
+                                                    {t('users.changeRole')}
                                                 </Button>
                                             )}
 
@@ -125,14 +127,16 @@ export default function UserList({
                                                 }
                                             >
                                                 <KeyRound className="mr-2 h-4 w-4" />
-                                                Definir senha
+                                                {t('password.set')}
                                             </Button>
                                         )}
 
                                         <ConfirmDialog
-                                            title="Excluir usuário"
-                                            description="Essa ação não pode ser desfeita."
-                                            confirmLabel="Excluir"
+                                            title={t('users.deleteTitle')}
+                                            description={t(
+                                                'common.irreversible',
+                                            )}
+                                            confirmLabel={t('common.delete')}
                                             onConfirm={() =>
                                                 onDeleteUser(user.userId)
                                             }
@@ -150,7 +154,7 @@ export default function UserList({
                                                     ) : (
                                                         <Trash2 className="mr-2 h-4 w-4" />
                                                     )}
-                                                    Excluir
+                                                    {t('common.delete')}
                                                 </Button>
                                             }
                                         />

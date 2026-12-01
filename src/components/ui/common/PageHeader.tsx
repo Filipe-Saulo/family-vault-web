@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '../button'
 import { Separator } from '../separator'
@@ -23,6 +24,8 @@ export function PageHeader({
     backDisabled = false,
     actions,
 }: PageHeaderProps) {
+    const { t } = useTranslation()
+
     return (
         <div className="px-6 py-5">
             <div className="flex items-center justify-between">
@@ -33,7 +36,7 @@ export function PageHeader({
                             size="icon"
                             onClick={onBack}
                             disabled={backDisabled}
-                            aria-label="Voltar"
+                            aria-label={t('common.back')}
                         >
                             <ArrowLeft className="h-5 w-5" />
                         </Button>

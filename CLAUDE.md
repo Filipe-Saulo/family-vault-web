@@ -17,7 +17,7 @@ Tests use Vitest + jsdom + Testing Library (`@testing-library/react`, `user-even
 
 ## Architecture
 
-**family-vault-web** is a React 19 + TypeScript + Vite SPA for managing financial transactions, users, and categories, plus a read-only dashboard. The UI language is Portuguese (PT-BR). Every route (`/dashboard`, `/transactions`, `/users`, `/category`) is wrapped in `ProtectedRoute`, which requires Administrator role — there is no non-admin authenticated state.
+**family-vault-web** is a React 19 + TypeScript + Vite SPA for managing financial transactions, users, and categories, plus a read-only dashboard. The UI is in Portuguese (pt-BR, default) and English (en) via i18next (`src/i18n/`, `locales/pt-BR.json` and `en.json`); the choice (`system` | `pt-BR` | `en`) is saved in localStorage key `language`, and every API call sends `Accept-Language`. Every route (`/dashboard`, `/transactions`, `/users`, `/category`) is wrapped in `ProtectedRoute`, which requires Administrator role — there is no non-admin authenticated state.
 
 ### Key data flow
 

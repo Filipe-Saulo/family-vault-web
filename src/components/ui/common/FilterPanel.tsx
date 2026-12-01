@@ -1,5 +1,6 @@
 import { Search, X } from 'lucide-react'
 import { type FormEvent, type ReactNode, useId } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '../button'
 import { Input } from '../input'
@@ -22,7 +23,7 @@ interface FilterPanelProps {
 }
 
 export function FilterPanel({
-    title = 'Filtros',
+    title,
     searchValue,
     onSearchValueChange,
     onSearch,
@@ -31,6 +32,7 @@ export function FilterPanel({
     isSearching = false,
     extraFilters,
 }: FilterPanelProps) {
+    const { t } = useTranslation()
     const searchId = useId()
 
     // Formulário: Enter em qualquer campo aplica os filtros, como o botão Aplicar
@@ -45,14 +47,16 @@ export function FilterPanel({
             className="rounded-lg border bg-background p-4 space-y-4"
         >
             <div className="flex items-center justify-between">
-                <h3 className="text-sm font-medium">{title}</h3>
+                <h3 className="text-sm font-medium">
+                    {title ?? t('common.filters')}
+                </h3>
 
                 {onClose && (
                     <Button
                         type="button"
                         variant="ghost"
                         size="icon"
-                        aria-label="Fechar filtros"
+                        aria-label={t('common.closeFilters')}
                         onClick={onClose}
                     >
                         <X className="h-4 w-4" />
@@ -64,11 +68,11 @@ export function FilterPanel({
                 {onSearchValueChange && (
                     <>
                         <label htmlFor={searchId} className="sr-only">
-                            Buscar
+                            {t('common.search')}
                         </label>
                         <Input
                             id={searchId}
-                            placeholder="Buscar..."
+                            placeholder={t('common.searchPlaceholder')}
                             value={searchValue}
                             onChange={(e) =>
                                 onSearchValueChange(e.target.value)
@@ -89,14 +93,14 @@ export function FilterPanel({
                             onClick={onClear}
                             disabled={isSearching}
                         >
-                            Limpar
+                            {t('common.clear')}
                         </Button>
                     )}
 
                     {onSearch && (
                         <Button type="submit" disabled={isSearching}>
                             <Search className="mr-2 h-4 w-4" />
-                            Aplicar
+                            {t('common.apply')}
                         </Button>
                     )}
                 </div>

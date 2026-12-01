@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 import { useAuth } from '../../contexts/AuthContext'
@@ -36,6 +37,7 @@ export function SetUserPasswordDialog({
     user,
     onClose,
 }: SetUserPasswordDialogProps) {
+    const { t } = useTranslation()
     const { userId, logout } = useAuth()
 
     const form = useForm<SetUserPasswordFormData>({
@@ -58,10 +60,10 @@ export function SetUserPasswordDialog({
             if (ownPassword) {
                 // a API revogou as sessões deste usuário, inclusive a do painel
                 await logout(false)
-                toast.success('Senha alterada. Entre novamente.')
+                toast.success(t('password.changedSignIn'))
                 return
             }
-            toast.success(response?.message ?? 'Senha definida com sucesso')
+            toast.success(response?.message ?? t('password.setSuccess'))
         },
         onError: (error) => {
             toast.error(extractApiErrorMessage(error))
@@ -81,10 +83,9 @@ export function SetUserPasswordDialog({
         >
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Definir senha</DialogTitle>
+                    <DialogTitle>{t('password.set')}</DialogTitle>
                     <DialogDescription>
-                        Nova senha de {name}. As sessões abertas desse usuário
-                        serão encerradas.
+                        {t('password.setDescription', { name })}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -98,19 +99,19 @@ export function SetUserPasswordDialog({
                         <PasswordField
                             control={form.control}
                             name="password"
-                            label="Nova senha"
+                            label={t('password.new')}
                             autoComplete="new-password"
                         />
                         <PasswordField
                             control={form.control}
                             name="passwordConfirm"
-                            label="Confirmar nova senha"
+                            label={t('password.confirmNew')}
                             autoComplete="new-password"
                         />
 
                         <FormActions
                             onCancel={close}
-                            onSubmitLabel="Definir senha"
+                            onSubmitLabel={t('password.set')}
                             isSubmitting={mutation.isPending}
                         />
                     </form>

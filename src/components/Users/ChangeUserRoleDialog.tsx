@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
 import { extractApiErrorMessage } from '../../lib/api-error'
@@ -48,6 +49,7 @@ export function ChangeUserRoleDialog({
     user,
     onClose,
 }: ChangeUserRoleDialogProps) {
+    const { t } = useTranslation()
     const queryClient = useQueryClient()
 
     const form = useForm<ChangeUserRoleFormData>({
@@ -84,7 +86,7 @@ export function ChangeUserRoleDialog({
             }),
         onSuccess: async (response) => {
             onClose()
-            toast.success(response?.message ?? 'Papel alterado com sucesso')
+            toast.success(response?.message ?? t('users.roleChanged'))
             await queryClient.invalidateQueries({
                 queryKey: queryKeys.users.all,
             })
@@ -107,11 +109,9 @@ export function ChangeUserRoleDialog({
         >
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Alterar papel</DialogTitle>
+                    <DialogTitle>{t('users.changeRole')}</DialogTitle>
                     <DialogDescription>
-                        Papel de {name}. As sessões abertas desse usuário serão
-                        encerradas e ele precisará entrar de novo: administrador
-                        entra por e-mail e usuário, por telefone.
+                        {t('users.changeRoleDescription', { name })}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -127,7 +127,9 @@ export function ChangeUserRoleDialog({
                             name="role"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Papel *</FormLabel>
+                                    <FormLabel>
+                                        {t('users.form.role')}
+                                    </FormLabel>
                                     <Select
                                         value={field.value}
                                         onValueChange={(next) => {
@@ -139,15 +141,19 @@ export function ChangeUserRoleDialog({
                                     >
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Selecione o papel" />
+                                                <SelectValue
+                                                    placeholder={t(
+                                                        'users.form.rolePlaceholder',
+                                                    )}
+                                                />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             <SelectItem value="Administrator">
-                                                Administrador
+                                                {t('roles.Administrator')}
                                             </SelectItem>
                                             <SelectItem value="User">
-                                                Usuário
+                                                {t('roles.User')}
                                             </SelectItem>
                                         </SelectContent>
                                     </Select>
@@ -162,11 +168,15 @@ export function ChangeUserRoleDialog({
                                 name="email"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>E-mail de login *</FormLabel>
+                                        <FormLabel>
+                                            {t('users.loginEmail')}
+                                        </FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="email"
-                                                placeholder="nome@exemplo.com"
+                                                placeholder={t(
+                                                    'users.form.emailPlaceholder',
+                                                )}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -183,7 +193,7 @@ export function ChangeUserRoleDialog({
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>
-                                            Telefone de login *
+                                            {t('users.loginPhone')}
                                         </FormLabel>
                                         <FormControl>
                                             <Input
@@ -200,7 +210,7 @@ export function ChangeUserRoleDialog({
 
                         <FormActions
                             onCancel={onClose}
-                            onSubmitLabel="Alterar papel"
+                            onSubmitLabel={t('users.changeRole')}
                             isSubmitting={mutation.isPending}
                             submitDisabled={
                                 role === user?.role || !form.formState.isValid

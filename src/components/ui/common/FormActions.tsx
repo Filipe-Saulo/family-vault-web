@@ -1,4 +1,5 @@
 import { Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { Button } from '../button'
 import { Separator } from '../separator'
@@ -13,10 +14,12 @@ interface FormActionsProps {
 
 export function FormActions({
     onCancel,
-    onSubmitLabel = 'Salvar',
+    onSubmitLabel,
     isSubmitting = false,
     submitDisabled = false,
 }: FormActionsProps) {
+    const { t } = useTranslation()
+
     return (
         <>
             <Separator className="my-6" />
@@ -28,14 +31,14 @@ export function FormActions({
                     onClick={onCancel}
                     disabled={isSubmitting}
                 >
-                    Cancelar
+                    {t('common.cancel')}
                 </Button>
 
                 <Button type="submit" disabled={submitDisabled || isSubmitting}>
                     {isSubmitting && (
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     )}
-                    {onSubmitLabel}
+                    {onSubmitLabel ?? t('common.save')}
                 </Button>
             </div>
         </>

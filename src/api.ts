@@ -1,5 +1,7 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 
+import i18n from './i18n'
+
 const API_URL = import.meta.env.VITE_API_URL as string
 
 // Estendemos para suportar o _retry customizado
@@ -17,6 +19,15 @@ const plainAxios = axios.create({
     baseURL: API_URL,
     withCredentials: true,
     timeout: 15000,
+})
+
+// A API devolve as mensagens no idioma efetivo do painel (pt-BR ou en)
+plainAxios.interceptors.request.use((config) => {
+    config.headers.set(
+        'Accept-Language',
+        i18n.language === 'en' ? 'en' : 'pt-BR',
+    )
+    return config
 })
 
 // Callback registrado pelo AuthProvider para encerrar a sessão
@@ -89,6 +100,10 @@ function refreshAccessToken(expiredToken: string): Promise<string> {
 // 🔹 Interceptor de requisições
 api.interceptors.request.use(
     (config: CustomAxiosRequestConfig) => {
+        config.headers.set(
+            'Accept-Language',
+            i18n.language === 'en' ? 'en' : 'pt-BR',
+        )
         const token = localStorage.getItem('token')
         if (token) {
             // headers em Axios 1.x são sempre `AxiosHeaders`, nunca `undefined`

@@ -1,5 +1,7 @@
 import { Loader2, Pencil, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
+import { formatCurrency } from '../../lib/currency'
 import { formatDateOnly, formatDateTime } from '../../lib/date'
 import { hasPermission, hasRole } from '../../lib/permissions'
 import { TRANSACTION_CODE } from '../../lib/transaction-code'
@@ -36,11 +38,7 @@ export default function TransactionList({
     roles,
     permissions,
 }: TransactionListProps) {
-    const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat('pt-BR', {
-            style: 'currency',
-            currency: 'BRL',
-        }).format(amount)
+    const { t } = useTranslation()
 
     const isIncome = (transaction: ITransaction) =>
         transaction.transactionType.code === TRANSACTION_CODE.Income
@@ -55,13 +53,17 @@ export default function TransactionList({
             <Table>
                 <TableHeader>
                     <TableRow>
-                        <TableHead>Data</TableHead>
-                        <TableHead>Descrição</TableHead>
-                        <TableHead>Categoria</TableHead>
-                        <TableHead>Tipo</TableHead>
-                        <TableHead>Valor</TableHead>
-                        <TableHead>Criado em</TableHead>
-                        <TableHead className="text-right">Ações</TableHead>
+                        <TableHead>{t('transactions.date')}</TableHead>
+                        <TableHead>
+                            {t('transactions.descriptionLabel')}
+                        </TableHead>
+                        <TableHead>{t('transactions.category')}</TableHead>
+                        <TableHead>{t('transactions.type')}</TableHead>
+                        <TableHead>{t('transactions.amount')}</TableHead>
+                        <TableHead>{t('transactions.createdAt')}</TableHead>
+                        <TableHead className="text-right">
+                            {t('common.actions')}
+                        </TableHead>
                     </TableRow>
                 </TableHeader>
 
@@ -90,8 +92,8 @@ export default function TransactionList({
                                     }
                                 >
                                     {isIncome(transaction)
-                                        ? 'Entrada'
-                                        : 'Saída'}
+                                        ? t('transactions.income')
+                                        : t('transactions.expense')}
                                 </Badge>
                             </TableCell>
 
@@ -120,13 +122,17 @@ export default function TransactionList({
                                             }
                                         >
                                             <Pencil className="mr-2 h-4 w-4" />
-                                            Editar
+                                            {t('common.edit')}
                                         </Button>
 
                                         <ConfirmDialog
-                                            title="Excluir transação"
-                                            description="Essa ação não pode ser desfeita."
-                                            confirmLabel="Excluir"
+                                            title={t(
+                                                'transactions.deleteTitle',
+                                            )}
+                                            description={t(
+                                                'common.irreversible',
+                                            )}
+                                            confirmLabel={t('common.delete')}
                                             onConfirm={() =>
                                                 onDeleteTransaction(
                                                     transaction.transactionId,
@@ -146,7 +152,7 @@ export default function TransactionList({
                                                     ) : (
                                                         <Trash2 className="mr-2 h-4 w-4" />
                                                     )}
-                                                    Excluir
+                                                    {t('common.delete')}
                                                 </Button>
                                             }
                                         />

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import i18n, { zodMessage as zm } from '../i18n'
 import { todayLocalISO } from '../lib/date'
 import { isCategoryCompatibleWithTransactionType } from '../lib/transaction-compatibility'
 import type { ICategory } from '../types/category'
@@ -8,25 +9,24 @@ import type { ITransactionType } from '../types/transaction-type'
 export const transactionBaseSchema = z.object({
     description: z
         .string()
-        .min(3, 'Descrição deve ter no mínimo 3 caracteres')
-        .max(200, 'Descrição deve ter no máximo 200 caracteres')
+        .min(3, zm('validation.descMin3'))
+        .max(200, zm('validation.descMax200'))
         .trim(),
     amount: z.coerce
         .number()
-        .positive('Valor deve ser maior que zero')
-        .max(9999999.99, 'Valor muito alto'),
+        .positive(zm('validation.amountPositive'))
+        .max(9999999.99, zm('validation.amountTooHigh')),
     transactionDate: z
         .string()
-        .refine((date) => /^\d{4}-\d{2}-\d{2}$/.test(date), {
-            message: 'Data inválida. Use o formato YYYY-MM-DD',
-        })
-        .refine((date) => date <= todayLocalISO(), {
-            message: 'Data não pode ser futura',
-        }),
-    categoryId: z.coerce.number().positive('Categoria é obrigatória'),
+        .refine(
+            (date) => /^\d{4}-\d{2}-\d{2}$/.test(date),
+            zm('validation.dateInvalid'),
+        )
+        .refine((date) => date <= todayLocalISO(), zm('validation.dateFuture')),
+    categoryId: z.coerce.number().positive(zm('validation.categoryRequired')),
     transactionTypeId: z.coerce
         .number()
-        .positive('Tipo de transação é obrigatório'),
+        .positive(zm('validation.typeRequired')),
     // dono da transação: o admin escolhe na criação (a API exige); a edição
     // mantém o dono
     userId: z.string().optional(),
@@ -43,7 +43,7 @@ export function buildTransactionSchema(
         if (requireUser && !data.userId) {
             ctx.addIssue({
                 code: 'custom',
-                message: 'Usuário é obrigatório',
+                message: i18n.t('validation.userRequired'),
                 path: ['userId'],
             })
         }
@@ -64,8 +64,7 @@ export function buildTransactionSchema(
         ) {
             ctx.addIssue({
                 code: 'custom',
-                message:
-                    'O tipo de transação selecionado não é compatível com o propósito da categoria.',
+                message: i18n.t('validation.typeIncompatible'),
                 path: ['categoryId'],
             })
         }

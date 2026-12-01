@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import {
     AlertDialog,
@@ -28,10 +29,12 @@ export function ConfirmDialog({
     trigger,
     title,
     description,
-    confirmLabel = 'Confirmar',
-    cancelLabel = 'Cancelar',
+    confirmLabel,
+    cancelLabel,
     onConfirm,
 }: ConfirmDialogProps) {
+    const { t } = useTranslation()
+
     return (
         <AlertDialog>
             <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
@@ -48,10 +51,12 @@ export function ConfirmDialog({
                 </AlertDialogHeader>
 
                 <AlertDialogFooter>
-                    <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
+                    <AlertDialogCancel>
+                        {cancelLabel ?? t('common.cancel')}
+                    </AlertDialogCancel>
 
                     <AlertDialogAction onClick={onConfirm}>
-                        {confirmLabel}
+                        {confirmLabel ?? t('common.confirm')}
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>

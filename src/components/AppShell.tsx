@@ -1,16 +1,18 @@
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
 
 import logo from '../assets/logo.png'
 import { useAuth } from '../contexts/AuthContext'
 import { ChangePasswordDialog } from './Password/ChangePasswordDialog'
+import { LanguageSelect } from './ui/language-select'
 import { ThemeToggle } from './ui/theme-toggle'
 
 const NAV_ITEMS = [
-    { to: '/dashboard', label: 'Dashboard' },
-    { to: '/transactions', label: 'Transações' },
-    { to: '/users', label: 'Usuários' },
-    { to: '/category', label: 'Categorias' },
+    { to: '/dashboard', labelKey: 'nav.dashboard' },
+    { to: '/transactions', labelKey: 'nav.transactions' },
+    { to: '/users', labelKey: 'nav.users' },
+    { to: '/category', labelKey: 'nav.categories' },
 ]
 
 interface AppShellProps {
@@ -18,6 +20,7 @@ interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
+    const { t } = useTranslation()
     const { logout } = useAuth()
 
     return (
@@ -30,10 +33,10 @@ export function AppShell({ children }: AppShellProps) {
                 </h1>
 
                 <nav
-                    aria-label="Navegação principal"
+                    aria-label={t('nav.main')}
                     className="flex-1 flex flex-row flex-wrap gap-2 md:flex-col md:flex-nowrap"
                 >
-                    {NAV_ITEMS.map(({ to, label }) => (
+                    {NAV_ITEMS.map(({ to, labelKey }) => (
                         <NavLink
                             key={to}
                             to={to}
@@ -45,7 +48,7 @@ export function AppShell({ children }: AppShellProps) {
                                 }`
                             }
                         >
-                            {label}
+                            {t(labelKey)}
                         </NavLink>
                     ))}
                 </nav>
@@ -56,14 +59,15 @@ export function AppShell({ children }: AppShellProps) {
                         onClick={() => logout(true)}
                         className="text-sm text-red-600 hover:underline text-left"
                     >
-                        Logout
+                        {t('nav.logout')}
                     </button>
                 </div>
             </aside>
 
             {/* Conteúdo principal 80% */}
             <div className="flex-1 flex flex-col overflow-hidden">
-                <header className="h-14 bg-background border-b flex items-center justify-end px-6">
+                <header className="h-14 bg-background border-b flex items-center justify-end gap-2 px-6">
+                    <LanguageSelect />
                     <ThemeToggle />
                 </header>
 
