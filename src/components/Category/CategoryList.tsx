@@ -74,7 +74,9 @@ export function CategoryList({
 
                             <TableCell>
                                 <Badge variant="secondary">
-                                    {category.purpose.name}
+                                    {t(`kind.${category.purpose.code}`, {
+                                        defaultValue: category.purpose.name,
+                                    })}
                                 </Badge>
                             </TableCell>
 

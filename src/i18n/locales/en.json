@@ -264,5 +264,9 @@
         "lastNameMax": "Last name must be at most 70 characters",
         "emailRequiredAdmin": "Email is required for Administrator",
         "phoneRequiredUser": "Phone is required for User"
+    },
+    "kind": {
+        "1": "Expense",
+        "2": "Income"
     }
 }
