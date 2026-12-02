@@ -11,6 +11,8 @@ export interface IDashboardSummary {
     totalIncome: number
     totalExpense: number
     balance: number
+    currency?: string // ausente = BRL
+    approximate?: boolean // cotação aproximada ou ausente
     byCategory: IDashboardCategoryTotal[]
 }
 

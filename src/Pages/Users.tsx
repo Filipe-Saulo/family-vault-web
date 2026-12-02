@@ -82,6 +82,7 @@ function Users() {
                     firstName: formData.firstName,
                     lastName: formData.lastName,
                     age: formData.age,
+                    currency: formData.currency,
                 },
             })
         } else {

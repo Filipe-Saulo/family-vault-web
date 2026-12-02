@@ -112,6 +112,13 @@ export default function TransactionForm({
 
     const { reset } = form
 
+    // o valor mostra a moeda do dono (a API usa a dele); na edição, a da
+    // própria transação. Sem o dado, BRL
+    const selectedUserId = form.watch('userId')
+    const currency = isEdit
+        ? initialData?.currency
+        : users.find((u) => u.userId === selectedUserId)?.currency
+
     useEffect(() => {
         if (initialData) {
             reset({
@@ -315,7 +322,10 @@ export default function TransactionForm({
                                     <FormControl>
                                         <Input
                                             inputMode="numeric"
-                                            placeholder={formatCurrency(0)}
+                                            placeholder={formatCurrency(
+                                                0,
+                                                currency,
+                                            )}
                                             name={field.name}
                                             ref={field.ref}
                                             onBlur={field.onBlur}
@@ -323,6 +333,7 @@ export default function TransactionForm({
                                                 field.value
                                                     ? formatCurrency(
                                                           Number(field.value),
+                                                          currency,
                                                       )
                                                     : ''
                                             }
@@ -330,6 +341,7 @@ export default function TransactionForm({
                                                 field.onChange(
                                                     parseCurrencyInput(
                                                         e.target.value,
+                                                        currency,
                                                     ),
                                                 )
                                             }

@@ -13,6 +13,9 @@ export const queryKeys = {
         all: ['categories'] as const,
         list: (filters: unknown) => ['categories', filters] as const,
     },
+    currencies: {
+        all: ['currencies'] as const,
+    },
     dashboard: {
         all: ['dashboard-summary'] as const,
         summary: (filters: unknown) => ['dashboard-summary', filters] as const,

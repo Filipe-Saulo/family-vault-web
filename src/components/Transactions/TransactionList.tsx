@@ -60,6 +60,7 @@ export default function TransactionList({
                         <TableHead>{t('transactions.category')}</TableHead>
                         <TableHead>{t('transactions.type')}</TableHead>
                         <TableHead>{t('transactions.amount')}</TableHead>
+                        <TableHead>{t('transactions.currency')}</TableHead>
                         <TableHead>{t('transactions.createdAt')}</TableHead>
                         <TableHead className="text-right">
                             {t('common.actions')}
@@ -111,7 +112,27 @@ export default function TransactionList({
                                         : 'text-red-600 font-medium'
                                 }
                             >
-                                {formatCurrency(transaction.amount)}
+                                <div>
+                                    {formatCurrency(
+                                        transaction.amount,
+                                        transaction.currency,
+                                    )}
+                                </div>
+                                {transaction.originalAmount != null &&
+                                    transaction.originalCurrency && (
+                                        <div className="text-xs font-normal text-muted-foreground">
+                                            {t('transactions.original', {
+                                                value: formatCurrency(
+                                                    transaction.originalAmount,
+                                                    transaction.originalCurrency,
+                                                ),
+                                            })}
+                                        </div>
+                                    )}
+                            </TableCell>
+
+                            <TableCell>
+                                {transaction.currency ?? 'BRL'}
                             </TableCell>
 
                             <TableCell className="text-muted-foreground">
