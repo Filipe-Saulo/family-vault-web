@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AppShell } from '../components/AppShell'
+import RecurringTransactionsView from '../components/Transactions/RecurringTransactionsView'
 import TransactionForm from '../components/Transactions/TransactionForm'
 import TransactionList from '../components/Transactions/TransactionList'
 import { Button } from '../components/ui/button'
@@ -24,6 +25,9 @@ import type {
 function Transactions() {
     const { t } = useTranslation()
     const { userId, roles, permissions } = useAuth()
+    const [view, setView] = useState<'transactions' | 'recurring'>(
+        'transactions',
+    )
     const [showForm, setShowForm] = useState(false)
     const [editingTransaction, setEditingTransaction] =
         useState<ITransaction | null>(null)
@@ -109,124 +113,150 @@ function Transactions() {
         setFilters((prev) => ({ ...prev, pageNumber }))
     }
 
+    const views = ['transactions', 'recurring'] as const
+
     return (
         <AppShell>
-            <div className="bg-card rounded-lg shadow">
-                <PageHeader
-                    title={
-                        showForm
-                            ? editingTransaction
-                                ? t('transactions.editTitle')
-                                : t('transactions.newTitle')
-                            : t('transactions.title')
-                    }
-                    description={
-                        showForm
-                            ? editingTransaction
-                                ? t('transactions.editDescription')
-                                : t('transactions.newDescription')
-                            : t('transactions.description')
-                    }
-                    onBack={showForm ? handleBackToList : undefined}
-                    backDisabled={isSaving}
-                    actions={
-                        !showForm && (
-                            <>
-                                <Button
-                                    variant="outline"
-                                    onClick={() =>
-                                        setShowFilterPanel(!showFilterPanel)
-                                    }
-                                >
-                                    <Filter className="mr-2 h-4 w-4" />
-                                    {t('common.filters')}
-                                </Button>
-
-                                <Button
-                                    onClick={handleAddTransaction}
-                                    disabled={isLoading}
-                                >
-                                    {isLoading ? (
-                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    ) : (
-                                        <Plus className="mr-2 h-4 w-4" />
-                                    )}
-                                    {t('transactions.newTitle')}
-                                </Button>
-                            </>
-                        )
-                    }
-                />
-
-                {!showForm && showFilterPanel && (
-                    <div className="border-b p-4 bg-muted/30">
-                        <FilterPanel
-                            title={t('transactions.filterTitle')}
-                            searchValue={searchTerm}
-                            onSearchValueChange={setSearchTerm}
-                            onSearch={handleApplySearch}
-                            onClear={handleClearFilters}
-                            onClose={() => setShowFilterPanel(false)}
-                        />
-                    </div>
-                )}
-
-                <div className="p-6">
-                    {showForm ? (
-                        <TransactionForm
-                            initialData={editingTransaction ?? undefined}
-                            onSubmit={handleSubmit}
-                            onCancel={handleBackToList}
-                            isLoading={isSaving}
-                        />
-                    ) : (
-                        <PageState
-                            isLoading={isLoading}
-                            isError={!!error}
-                            isEmpty={transactions.length === 0}
-                            emptyTitle={t('transactions.emptyTitle')}
-                            emptyDescription={t(
-                                'transactions.emptyDescription',
-                            )}
-                            emptyAction={
-                                <Button onClick={handleAddTransaction}>
-                                    <Plus className="mr-2 h-4 w-4" />
-                                    {t('transactions.newTitle')}
-                                </Button>
-                            }
-                            errorAction={
-                                <Button
-                                    variant="outline"
-                                    onClick={() => refetch()}
-                                >
-                                    {t('common.tryAgain')}
-                                </Button>
-                            }
-                        >
-                            <TransactionList
-                                transactions={transactions}
-                                onEditTransaction={handleEditTransaction}
-                                onDeleteTransaction={handleDeleteTransaction}
-                                deletingId={deletingId}
-                                currentUserId={userId}
-                                roles={roles}
-                                permissions={permissions}
-                            />
-
-                            {pagingInfo && (
-                                <Pagination
-                                    pageNumber={pagingInfo.pageNumber}
-                                    pageSize={pagingInfo.pageSize}
-                                    totalCount={pagingInfo.totalCount}
-                                    itemCount={transactions.length}
-                                    itemLabel={t('transactions.itemLabel')}
-                                    onPageChange={handlePageChange}
-                                />
-                            )}
-                        </PageState>
-                    )}
-                </div>
+            <div
+                role="group"
+                aria-label={t('recurring.tabs.label')}
+                className="mb-4 inline-flex gap-1 rounded-lg border bg-muted p-1"
+            >
+                {views.map((v) => (
+                    <Button
+                        key={v}
+                        size="sm"
+                        variant={view === v ? 'default' : 'ghost'}
+                        aria-pressed={view === v}
+                        onClick={() => setView(v)}
+                    >
+                        {t(`recurring.tabs.${v}`)}
+                    </Button>
+                ))}
             </div>
+
+            {view === 'recurring' ? (
+                <RecurringTransactionsView />
+            ) : (
+                <div className="bg-card rounded-lg shadow">
+                    <PageHeader
+                        title={
+                            showForm
+                                ? editingTransaction
+                                    ? t('transactions.editTitle')
+                                    : t('transactions.newTitle')
+                                : t('transactions.title')
+                        }
+                        description={
+                            showForm
+                                ? editingTransaction
+                                    ? t('transactions.editDescription')
+                                    : t('transactions.newDescription')
+                                : t('transactions.description')
+                        }
+                        onBack={showForm ? handleBackToList : undefined}
+                        backDisabled={isSaving}
+                        actions={
+                            !showForm && (
+                                <>
+                                    <Button
+                                        variant="outline"
+                                        onClick={() =>
+                                            setShowFilterPanel(!showFilterPanel)
+                                        }
+                                    >
+                                        <Filter className="mr-2 h-4 w-4" />
+                                        {t('common.filters')}
+                                    </Button>
+
+                                    <Button
+                                        onClick={handleAddTransaction}
+                                        disabled={isLoading}
+                                    >
+                                        {isLoading ? (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        ) : (
+                                            <Plus className="mr-2 h-4 w-4" />
+                                        )}
+                                        {t('transactions.newTitle')}
+                                    </Button>
+                                </>
+                            )
+                        }
+                    />
+
+                    {!showForm && showFilterPanel && (
+                        <div className="border-b p-4 bg-muted/30">
+                            <FilterPanel
+                                title={t('transactions.filterTitle')}
+                                searchValue={searchTerm}
+                                onSearchValueChange={setSearchTerm}
+                                onSearch={handleApplySearch}
+                                onClear={handleClearFilters}
+                                onClose={() => setShowFilterPanel(false)}
+                            />
+                        </div>
+                    )}
+
+                    <div className="p-6">
+                        {showForm ? (
+                            <TransactionForm
+                                initialData={editingTransaction ?? undefined}
+                                onSubmit={handleSubmit}
+                                onCancel={handleBackToList}
+                                isLoading={isSaving}
+                            />
+                        ) : (
+                            <PageState
+                                isLoading={isLoading}
+                                isError={!!error}
+                                isEmpty={transactions.length === 0}
+                                emptyTitle={t('transactions.emptyTitle')}
+                                emptyDescription={t(
+                                    'transactions.emptyDescription',
+                                )}
+                                emptyAction={
+                                    <Button onClick={handleAddTransaction}>
+                                        <Plus className="mr-2 h-4 w-4" />
+                                        {t('transactions.newTitle')}
+                                    </Button>
+                                }
+                                errorAction={
+                                    <Button
+                                        variant="outline"
+                                        onClick={() => refetch()}
+                                    >
+                                        {t('common.tryAgain')}
+                                    </Button>
+                                }
+                            >
+                                <TransactionList
+                                    transactions={transactions}
+                                    onEditTransaction={handleEditTransaction}
+                                    onDeleteTransaction={
+                                        handleDeleteTransaction
+                                    }
+                                    deletingId={deletingId}
+                                    currentUserId={userId}
+                                    roles={roles}
+                                    permissions={permissions}
+                                />
+
+                                {pagingInfo && (
+                                    <Pagination
+                                        pageNumber={pagingInfo.pageNumber}
+                                        pageSize={pagingInfo.pageSize}
+                                        totalCount={pagingInfo.totalCount}
+                                        itemCount={transactions.length}
+                                        itemLabel={t('transactions.itemLabel')}
+                                        onPageChange={handlePageChange}
+                                    />
+                                )}
+                            </PageState>
+                        )}
+                    </div>
+                </div>
+            )}
         </AppShell>
     )
 }

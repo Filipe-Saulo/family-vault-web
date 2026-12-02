@@ -5,6 +5,11 @@ export const queryKeys = {
         all: ['transactions'] as const,
         list: (filters: unknown) => ['transactions', filters] as const,
     },
+    recurringTransactions: {
+        all: ['recurring-transactions'] as const,
+        list: (filters: unknown) =>
+            ['recurring-transactions', filters] as const,
+    },
     users: {
         all: ['users'] as const,
         list: (filters: unknown) => ['users', filters] as const,

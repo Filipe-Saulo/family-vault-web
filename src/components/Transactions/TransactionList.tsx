@@ -75,7 +75,14 @@ export default function TransactionList({
                                 {formatDateOnly(transaction.transactionDate)}
                             </TableCell>
 
-                            <TableCell>{transaction.description}</TableCell>
+                            <TableCell>
+                                <div>{transaction.description}</div>
+                                {transaction.recurringTransactionId != null && (
+                                    <Badge variant="outline" className="mt-1">
+                                        {t('recurring.badge')}
+                                    </Badge>
+                                )}
+                            </TableCell>
 
                             <TableCell>
                                 <div>{transaction.category.description}</div>

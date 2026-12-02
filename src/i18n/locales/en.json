@@ -101,6 +101,75 @@
         "expense": "Expense",
         "deleteTitle": "Delete transaction"
     },
+    "recurring": {
+        "tabs": {
+            "label": "List type",
+            "transactions": "Transactions",
+            "recurring": "Recurring"
+        },
+        "badge": "Recurring",
+        "title": "Recurring transactions",
+        "description": "Entries that repeat every month, created automatically on the day",
+        "newTitle": "New recurrence",
+        "newDescription": "Register a monthly entry",
+        "editTitle": "Edit recurrence",
+        "editDescription": "The change applies from the next month not yet posted",
+        "filterTitle": "Filter recurring",
+        "created": "Recurrence created successfully",
+        "updated": "Recurrence updated",
+        "deleted": "Recurrence deleted",
+        "paused": "Recurrence paused",
+        "resumed": "Recurrence resumed",
+        "emptyTitle": "No recurrences found",
+        "emptyDescription": "Register a recurrence or adjust the status filter.",
+        "itemLabel": "recurrences",
+        "user": "User",
+        "descriptionLabel": "Description",
+        "amount": "Amount",
+        "next": "Next date",
+        "status": "Status",
+        "statusFilter": "Status",
+        "allStatuses": "All statuses",
+        "statusValue": {
+            "Active": "Active",
+            "Paused": "Paused",
+            "Ended": "Ended"
+        },
+        "pausedReason": {
+            "CategoryUnavailable": "Category unavailable"
+        },
+        "pausedReasonOther": "Reason: {{reason}}",
+        "pause": "Pause",
+        "resume": "Resume",
+        "deleteTitle": "Delete recurrence",
+        "deleteWarning": "What was already posted stays. Only the next months stop being created.",
+        "rule": {
+            "label": "Day rule",
+            "fixedDay": "day {{day}} of every month",
+            "businessDay": "{{n}}{{suffix}} business day"
+        },
+        "ordinal": {
+            "zero": "th",
+            "one": "st",
+            "two": "nd",
+            "few": "rd",
+            "many": "th",
+            "other": "th"
+        },
+        "form": {
+            "dayRule": "Repeat *",
+            "dayRuleFixed": "On a fixed day of the month",
+            "dayRuleBusiness": "On a business day of the month",
+            "dayValueFixed": "Day of the month *",
+            "dayValueBusiness": "Business day *",
+            "dayHintFixed": "From 1 to 31; in a shorter month, the last day is used.",
+            "dayHintBusiness": "From 1 to 20, excluding weekends and national holidays; if the month has fewer, the last business day is used.",
+            "startDate": "Start *",
+            "endDate": "End (optional)",
+            "saveChanges": "Save Changes",
+            "saveNew": "Save Recurrence"
+        }
+    },
     "errors": {
         "requestFailed": "Error processing the request",
         "noPermission": "No permission"
@@ -268,7 +337,11 @@
         "lastNameMin": "Last name must be at least 2 characters",
         "lastNameMax": "Last name must be at most 70 characters",
         "emailRequiredAdmin": "Email is required for Administrator",
-        "phoneRequiredUser": "Phone is required for User"
+        "phoneRequiredUser": "Phone is required for User",
+        "dayValueInvalid": "Invalid day",
+        "fixedDayRange": "The day of the month must be from 1 to 31",
+        "businessDayRange": "The business day must be from 1 to 20",
+        "endBeforeStart": "The end cannot be before the start"
     },
     "kind": {
         "1": "Expense",
