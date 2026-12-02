@@ -44,6 +44,16 @@ describe('UserList', () => {
         expect(screen.getByText('-')).toBeInTheDocument()
     })
 
+    it('mostra a moeda do usuário, BRL quando a API não manda', () => {
+        renderList([
+            { ...baseUser, currency: 'USD' },
+            { ...baseUser, userId: '2' },
+        ])
+
+        expect(screen.getByText('USD')).toBeInTheDocument()
+        expect(screen.getByText('BRL')).toBeInTheDocument()
+    })
+
     it('mostra o papel de cada usuário', () => {
         renderList([
             baseUser,
