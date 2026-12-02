@@ -101,6 +101,75 @@
         "expense": "Saída",
         "deleteTitle": "Excluir transação"
     },
+    "recurring": {
+        "tabs": {
+            "label": "Tipo de lista",
+            "transactions": "Transações",
+            "recurring": "Recorrentes"
+        },
+        "badge": "Recorrente",
+        "title": "Transações recorrentes",
+        "description": "Lançamentos que se repetem todo mês, criados sozinhos no dia",
+        "newTitle": "Nova recorrência",
+        "newDescription": "Cadastre um lançamento mensal",
+        "editTitle": "Editar recorrência",
+        "editDescription": "A alteração vale a partir do próximo mês ainda não lançado",
+        "filterTitle": "Filtrar recorrentes",
+        "created": "Recorrência criada com sucesso",
+        "updated": "Recorrência atualizada",
+        "deleted": "Recorrência excluída",
+        "paused": "Recorrência pausada",
+        "resumed": "Recorrência retomada",
+        "emptyTitle": "Nenhuma recorrência encontrada",
+        "emptyDescription": "Cadastre uma recorrência ou ajuste o filtro de status.",
+        "itemLabel": "recorrências",
+        "user": "Usuário",
+        "descriptionLabel": "Descrição",
+        "amount": "Valor",
+        "next": "Próxima data",
+        "status": "Status",
+        "statusFilter": "Status",
+        "allStatuses": "Todos os status",
+        "statusValue": {
+            "Active": "Ativa",
+            "Paused": "Pausada",
+            "Ended": "Encerrada"
+        },
+        "pausedReason": {
+            "CategoryUnavailable": "Categoria indisponível"
+        },
+        "pausedReasonOther": "Motivo: {{reason}}",
+        "pause": "Pausar",
+        "resume": "Retomar",
+        "deleteTitle": "Excluir recorrência",
+        "deleteWarning": "O que já foi lançado continua. Só os próximos meses deixam de ser criados.",
+        "rule": {
+            "label": "Regra do dia",
+            "fixedDay": "todo dia {{day}}",
+            "businessDay": "{{n}}{{suffix}} dia útil"
+        },
+        "ordinal": {
+            "zero": "º",
+            "one": "º",
+            "two": "º",
+            "few": "º",
+            "many": "º",
+            "other": "º"
+        },
+        "form": {
+            "dayRule": "Repetir *",
+            "dayRuleFixed": "Em um dia fixo do mês",
+            "dayRuleBusiness": "Em um dia útil do mês",
+            "dayValueFixed": "Dia do mês *",
+            "dayValueBusiness": "Dia útil *",
+            "dayHintFixed": "De 1 a 31; em mês mais curto, vale o último dia.",
+            "dayHintBusiness": "De 1 a 20, sem sábados, domingos e feriados nacionais; se o mês tiver menos, vale o último dia útil.",
+            "startDate": "Início *",
+            "endDate": "Fim (opcional)",
+            "saveChanges": "Salvar Alterações",
+            "saveNew": "Salvar Recorrência"
+        }
+    },
     "errors": {
         "requestFailed": "Erro ao processar a requisição",
         "noPermission": "Sem permissão"
@@ -268,7 +337,11 @@
         "lastNameMin": "Sobrenome deve ter no mínimo 2 caracteres",
         "lastNameMax": "Sobrenome deve ter no máximo 70 caracteres",
         "emailRequiredAdmin": "E-mail é obrigatório para Administrador",
-        "phoneRequiredUser": "Telefone é obrigatório para Usuário"
+        "phoneRequiredUser": "Telefone é obrigatório para Usuário",
+        "dayValueInvalid": "Dia inválido",
+        "fixedDayRange": "O dia do mês deve ser de 1 a 31",
+        "businessDayRange": "O dia útil deve ser de 1 a 20",
+        "endBeforeStart": "O fim não pode ser antes do início"
     },
     "kind": {
         "1": "Despesa",
