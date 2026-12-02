@@ -1,13 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQuery } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { type Resolver, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { queryKeys } from '../../lib/query-keys'
 import {
     type CreateUserFormData,
     createUserSchema,
     updateUserSchema,
 } from '../../schemas/user-schema'
+import { currencyService } from '../../services/currency/currency-service'
+import type { ICurrency } from '../../types/currency'
 import type { IUser } from '../../types/users'
 import { FormActions } from '../ui/common/FormActions'
 import {
@@ -34,6 +38,8 @@ interface UserFormProps {
     isLoading?: boolean
 }
 
+const EMPTY_CURRENCIES: ICurrency[] = []
+
 export default function UserForm({
     initialData,
     onSubmit,
@@ -42,6 +48,14 @@ export default function UserForm({
 }: UserFormProps) {
     const { t } = useTranslation()
     const isEdit = Boolean(initialData)
+
+    // a moeda só se escolhe na edição (o cadastro nasce em BRL)
+    const { data: currenciesData, isLoading: currenciesLoading } = useQuery({
+        queryKey: queryKeys.currencies.all,
+        queryFn: () => currencyService.list(),
+        enabled: isEdit,
+    })
+    const currencies = currenciesData?.data ?? EMPTY_CURRENCIES
 
     const form = useForm<CreateUserFormData>({
         // updateUserSchema only validates firstName/lastName/age (the fields
@@ -56,6 +70,7 @@ export default function UserForm({
             firstName: '',
             lastName: '',
             age: 18,
+            currency: 'BRL',
             password: '',
             passwordConfirm: '',
         },
@@ -75,6 +90,7 @@ export default function UserForm({
                 lastName: initialData.lastName,
                 // sem idade (conta do Google): campo vazio, que o schema recusa como obrigatório
                 age: initialData.age ?? ('' as unknown as number),
+                currency: initialData.currency ?? 'BRL',
                 password: '',
                 passwordConfirm: '',
             })
@@ -248,6 +264,45 @@ export default function UserForm({
                                 </FormItem>
                             )}
                         />
+
+                        {isEdit && (
+                            <FormField
+                                control={form.control}
+                                name="currency"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>
+                                            {t('users.form.currency')}
+                                        </FormLabel>
+                                        <Select
+                                            value={field.value ?? 'BRL'}
+                                            onValueChange={field.onChange}
+                                            disabled={currenciesLoading}
+                                        >
+                                            <FormControl>
+                                                <SelectTrigger>
+                                                    <SelectValue />
+                                                </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                                {currencies.map((c) => (
+                                                    <SelectItem
+                                                        key={c.code}
+                                                        value={c.code}
+                                                    >
+                                                        {c.code}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <p className="text-xs text-muted-foreground">
+                                            {t('users.form.currencyHint')}
+                                        </p>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        )}
 
                         {!isEdit && (
                             <>

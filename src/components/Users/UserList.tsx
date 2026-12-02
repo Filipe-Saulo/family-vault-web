@@ -64,6 +64,7 @@ export default function UserList({
                         <TableHead>{t('users.email')}</TableHead>
                         <TableHead>{t('users.age')}</TableHead>
                         <TableHead>{t('users.role')}</TableHead>
+                        <TableHead>{t('users.currency')}</TableHead>
                         <TableHead className="text-right">
                             {t('common.actions')}
                         </TableHead>
@@ -93,6 +94,8 @@ export default function UserList({
                             <TableCell>
                                 {user.role ? t(`roles.${user.role}`) : '-'}
                             </TableCell>
+
+                            <TableCell>{user.currency ?? 'BRL'}</TableCell>
 
                             <TableCell className="text-right">
                                 {canModify(user) && (

@@ -21,6 +21,9 @@ export interface ITransaction {
     transactionId: number
     description: string
     amount: number
+    currency?: string // ausente = BRL
+    originalAmount?: number | null // só quando veio de conta em outra moeda
+    originalCurrency?: string | null
     transactionDate: string
     userId: string
     category: ICategory

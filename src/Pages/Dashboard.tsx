@@ -52,6 +52,9 @@ function Dashboard() {
 
     const summary = data?.data
     const byCategory = summary?.byCategory || []
+    // valores já vêm convertidos na moeda do resumo; "≈" quando aproximado
+    const money = (value: number) =>
+        `${summary?.approximate ? '≈ ' : ''}${formatCurrency(value, summary?.currency)}`
 
     return (
         <AppShell>
@@ -132,9 +135,7 @@ function Dashboard() {
                                 </CardHeader>
                                 <CardContent>
                                     <p className="text-2xl font-semibold text-green-600">
-                                        {formatCurrency(
-                                            summary?.totalIncome || 0,
-                                        )}
+                                        {money(summary?.totalIncome || 0)}
                                     </p>
                                 </CardContent>
                             </Card>
@@ -147,9 +148,7 @@ function Dashboard() {
                                 </CardHeader>
                                 <CardContent>
                                     <p className="text-2xl font-semibold text-red-600">
-                                        {formatCurrency(
-                                            summary?.totalExpense || 0,
-                                        )}
+                                        {money(summary?.totalExpense || 0)}
                                     </p>
                                 </CardContent>
                             </Card>
@@ -168,7 +167,7 @@ function Dashboard() {
                                                 : 'text-red-600'
                                         }`}
                                     >
-                                        {formatCurrency(summary?.balance || 0)}
+                                        {money(summary?.balance || 0)}
                                     </p>
                                 </CardContent>
                             </Card>
@@ -236,9 +235,7 @@ function Dashboard() {
                                                                   : ''
                                                         }`}
                                                     >
-                                                        {formatCurrency(
-                                                            entry.total,
-                                                        )}
+                                                        {money(entry.total)}
                                                     </TableCell>
                                                 </TableRow>
                                             )

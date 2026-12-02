@@ -63,6 +63,7 @@ export const createUserSchema = z
             .max(70, zm('validation.lastNameMax'))
             .trim(),
         age: ageSchema,
+        currency: z.string().optional(),
         password: passwordRule,
         passwordConfirm: z.string(),
     })
@@ -101,6 +102,7 @@ export const updateUserSchema = z.object({
         .max(70, zm('validation.lastNameMax'))
         .trim(),
     age: ageSchema,
+    currency: z.string().optional(),
 })
 
 export type UpdateUserFormData = z.infer<typeof updateUserSchema>

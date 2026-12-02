@@ -20,6 +20,7 @@ export interface IUser {
     email: string | null
     age: number | null // null: conta criada pelo Google, idade ainda não informada
     role: UserRole | null
+    currency?: string // ausente = BRL
 }
 
 export interface IChangeUserRoleRequest {
@@ -32,6 +33,7 @@ export interface IUpdateUserRequest {
     firstName: string
     lastName: string
     age: number
+    currency?: string
 }
 
 export interface IUserQueryRequest {
