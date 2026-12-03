@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatDateOnly, formatDateTime, todayLocalISO } from './date'
+import { formatDateOnly, formatDateTime, monthsAgoLocalISO, todayLocalISO } from './date'
 
 describe('todayLocalISO', () => {
     it('usa o dia local, com zeros à esquerda', () => {
@@ -9,6 +9,16 @@ describe('todayLocalISO', () => {
 
     it('não vira o dia por causa do UTC', () => {
         expect(todayLocalISO(new Date(2026, 10, 3, 0, 1))).toBe('2026-11-03')
+    })
+})
+
+describe('monthsAgoLocalISO', () => {
+    it('volta N meses mantendo o dia', () => {
+        expect(monthsAgoLocalISO(12, new Date(2026, 11, 3))).toBe('2025-12-03')
+    })
+
+    it('usa o último dia quando o mês de destino é mais curto', () => {
+        expect(monthsAgoLocalISO(1, new Date(2026, 2, 31))).toBe('2026-02-28')
     })
 })
 

@@ -5,7 +5,7 @@ import { type Resolver, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
 import { formatCurrency, parseCurrencyInput } from '../../lib/currency'
-import { todayLocalISO } from '../../lib/date'
+import { monthsAgoLocalISO, todayLocalISO } from '../../lib/date'
 import { withCurrentCategory } from '../../lib/transaction-categories'
 import { isCategoryCompatibleWithTransactionType } from '../../lib/transaction-compatibility'
 import {
@@ -59,6 +59,12 @@ export default function RecurringTransactionForm({
 }: RecurringTransactionFormProps) {
     const { t: tr } = useTranslation()
     const isEdit = Boolean(initialData)
+    // A API aceita início até 12 meses atrás (gera os meses desde ele); numa edição, o início antigo continua válido
+    const minStartDate = useMemo(() => {
+        const limit = monthsAgoLocalISO(12)
+        const current = initialData?.startDate.split('T')[0]
+        return current && current < limit ? current : limit
+    }, [initialData?.startDate])
 
     const { data: categoriesData, isLoading: categoriesLoading } = useQuery({
         queryKey: ['categories', 'lookup'],
@@ -499,7 +505,11 @@ export default function RecurringTransactionForm({
                                         {tr('recurring.form.startDate')}
                                     </FormLabel>
                                     <FormControl>
-                                        <Input type="date" {...field} />
+                                        <Input
+                                            type="date"
+                                            min={minStartDate}
+                                            {...field}
+                                        />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
