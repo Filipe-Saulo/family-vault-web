@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatDateOnly, formatDateTime, monthsAgoLocalISO, todayLocalISO } from './date'
+import {
+    formatDateOnly,
+    formatDateTime,
+    monthsAgoLocalISO,
+    todayLocalISO,
+} from './date'
 
 describe('todayLocalISO', () => {
     it('usa o dia local, com zeros à esquerda', () => {
