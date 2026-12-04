@@ -221,9 +221,13 @@ function Dashboard() {
                                                                       : 'outline'
                                                             }
                                                         >
-                                                            {
-                                                                entry.transactionTypeName
-                                                            }
+                                                            {t(
+                                                                `kind.${entry.transactionTypeCode}`,
+                                                                {
+                                                                    defaultValue:
+                                                                        entry.transactionTypeName,
+                                                                },
+                                                            )}
                                                         </Badge>
                                                     </TableCell>
                                                     <TableCell
