@@ -10,7 +10,7 @@ The admin panel of **Family Vault**, a family finance tracker where bills are re
 | **Video** | [8-minute walkthrough of the app and the panel](https://youtu.be/L8fWF9lsuII) |
 | **Case study** | [filipesaulo.com.br](https://filipesaulo.com.br) |
 
-> The demo runs on a free tier that scales to zero: the first request after a quiet period takes a few seconds, then it is fast.
+> The demo runs on a free tier that scales to zero: the first request after a quiet period can take a minute or more, then it is fast.
 
 <p>
 <a href="docs/screenshots/web-dashboard.jpg"><img src="docs/screenshots/web-dashboard.jpg" alt="Dashboard with income, expenses and balance cards and totals by category" width="270"></a>
