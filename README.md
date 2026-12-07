@@ -12,6 +12,14 @@ The admin panel of **Family Vault**, a family finance tracker where bills are re
 
 > The demo runs on a free tier that scales to zero: the first request after a quiet period takes a few seconds, then it is fast.
 
+<p>
+<a href="docs/screenshots/web-dashboard.jpg"><img src="docs/screenshots/web-dashboard.jpg" alt="Dashboard with income, expenses and balance cards and totals by category" width="270"></a>
+<a href="docs/screenshots/web-transactions.jpg"><img src="docs/screenshots/web-transactions.jpg" alt="Transactions table with date, description, category, type, amount and actions" width="270"></a>
+<a href="docs/screenshots/web-recurring.jpg"><img src="docs/screenshots/web-recurring.jpg" alt="Recurring transactions table with the day rule, next date and status of each entry" width="270"></a>
+</p>
+
+Dashboard, transactions and recurring entries, with the fictional family of the demo account.
+
 ```mermaid
 flowchart LR
     Browser["Browser"] --> Nginx["Web panel (React build on nginx)"]
