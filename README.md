@@ -1,112 +1,132 @@
 # Family Vault Web
 
-Painel web (SPA) do sistema **Family Vault**, para gerenciar transações financeiras, usuários e categorias, com um dashboard de resumo financeiro. Interface 100% em PT-BR, acesso restrito a usuários com papel de Administrador.
+![CI](https://github.com/Filipe-Saulo/Family-Vault-Web/actions/workflows/ci.yml/badge.svg)
 
-Faz parte de um sistema de três repositórios: [API](https://github.com/Filipe-Saulo/Family-Vault-Api) (.NET 8, dona dos dados e das regras), este painel web e o [app mobile](https://github.com/Filipe-Saulo/family-vault-app) (Expo).
+The admin panel of **Family Vault**, a family finance tracker where bills are read by AI and a person always confirms before anything is saved. A React single-page app, restricted to the `Administrator` role, to manage transactions, recurring entries, categories and users, with a financial dashboard. It talks to the [`Family-Vault-Api`](https://github.com/Filipe-Saulo/Family-Vault-Api) (.NET 8, owner of the data and rules) and sits beside the [mobile app](https://github.com/Filipe-Saulo/family-vault-app) (Expo).
 
-**No ar:** [familyvault.filipesaulo.com.br](https://familyvault.filipesaulo.com.br) — conta demo pública, somente leitura: `demo@familyvault.filipesaulo.com.br` / `Demo@Vault2026` (também na tela de login). Roda num servidor gratuito que desliga sem uso, então o primeiro acesso pode levar alguns segundos.
+| | |
+|---|---|
+| **Live demo** | [familyvault.filipesaulo.com.br](https://familyvault.filipesaulo.com.br) — read-only demo account `demo@familyvault.filipesaulo.com.br` / `Demo@Vault2026` (also on the login screen) |
+| **Video** | [8-minute walkthrough of the app and the panel](https://youtu.be/L8fWF9lsuII) |
+| **Case study** | [filipesaulo.com.br](https://filipesaulo.com.br) |
+
+> The demo runs on a free tier that scales to zero: the first request after a quiet period takes a few seconds, then it is fast.
 
 ```mermaid
 flowchart LR
-    App["App (Expo)"] -->|"/app/*"| API["API (.NET 8)"]
-    Web["Web (React)"] -->|"/web/*"| API
-    API --> DB[("SQL Server")]
+    Browser["Browser"] --> Nginx["Web panel (React build on nginx)"]
+    Nginx -->|"/api/* (same origin)"| API["API (.NET 8)"]
+    App["Mobile app (Expo)"] --> API
+    API --> DB[("Azure SQL")]
+    CI["GitHub Actions"] -->|"image to GHCR, OIDC deploy"| Nginx
 ```
 
-## ✨ Destaques técnicos
+## Highlights
 
-- **Refresh de token com lock entre abas** (`navigator.locks`): só um refresh por vez, mesmo com várias abas abertas
-- **Sessão que sobrevive ao F5**: estado de autenticação lido de forma síncrona na primeira renderização
-- **Proxy de dev do Vite** para que o cookie de refresh (`HttpOnly`, `SameSite=Lax`) seja first-party
-- **CRUD com hook comum** (`useCrudMutations`): toasts e invalidação de cache em um só lugar
-- Formulários tipados com react-hook-form + zod
-- **Vitest com 113 testes**
+- **Token refresh with a lock across tabs** (`navigator.locks`): a single refresh at a time, even with several tabs open, and concurrent 401s share the same promise
+- **Session that survives F5**: the authentication state is read synchronously on the first render, and a network failure during refresh does not log the user out
+- **First-party refresh cookie**: the panel calls the API through its own origin (Vite proxy in dev, nginx in production), so the `HttpOnly`, `SameSite=Lax` cookie works in every browser
+- **CRUD with a shared hook** (`useCrudMutations`): toasts and cache invalidation in one place
+- **Read-only demo account**: a public login that only sees a fictional family, enforced by the API
+- **Portuguese and English**, following the browser language with a manual switch; amounts in each user's currency
+- **Production container**: non-root nginx image, smoke-tested in CI against a fake API and deployed to Azure Container Apps through OIDC, with no stored cloud secret
+- Typed forms with react-hook-form + zod
+- **140 Vitest tests** in 23 files, run by CI on every push (measured on 2026-12-07)
 
----
-
-## 🛠 Tecnologias
+## Tech stack
 
 - **Base:** React 19, TypeScript, Vite
-- **Roteamento:** React Router DOM
-- **Data fetching:** Axios + TanStack React Query (cache, revalidação, mutations)
-- **Formulários:** react-hook-form + zod + @hookform/resolvers
+- **Routing:** React Router DOM
+- **Data fetching:** Axios + TanStack React Query (cache, revalidation, mutations)
+- **Forms:** react-hook-form + zod + @hookform/resolvers
 - **UI:** Tailwind CSS 4, shadcn/ui (Radix UI + class-variance-authority), lucide-react, next-themes (dark mode)
-- **Notificações:** sonner
-- **Autenticação:** JWT (Bearer token) via Axios, jwt-decode para leitura de claims no client
-- **Qualidade:** ESLint (flat config) + Prettier + Vitest/Testing Library
+- **i18n:** i18next
+- **Notifications:** sonner
+- **Authentication:** JWT (Bearer token) through Axios, jwt-decode to read claims on the client
+- **Quality:** ESLint (flat config) + Prettier + Vitest/Testing Library
+- **Delivery:** Docker (nginx), GitHub Actions, GitHub Container Registry, Azure Container Apps
 
-## ⚡ Comandos
+## Getting started
 
-```bash
-npm run dev        # servidor de desenvolvimento (Vite)
-npm run build      # type-check (tsc -b) + build de produção (vite build)
-npm run lint       # ESLint
-npm run preview    # preview do build de produção
-npm test           # Vitest (jsdom + Testing Library), execução única
-npm run test:watch # Vitest em modo watch
-```
-
-## 📁 Estrutura do projeto
-
-```
-src/
-├─ Pages/            # Uma página por rota; dona do estado de filtro/paginação e das chamadas React Query
-├─ components/
-│  ├─ <Feature>/      # <Feature>Form.tsx + <Feature>List.tsx por recurso (Transactions, Users, Category)
-│  └─ ui/             # Primitivos shadcn/ui; ui/common/ para peças compartilhadas (PageHeader, EmptyState, etc.)
-├─ services/          # Chamadas à API, uma subpasta por recurso
-├─ schemas/           # Schemas zod usados com react-hook-form
-├─ types/             # Interfaces TypeScript (IBaseResponse<T>, IPagedResult<T>, etc.)
-├─ contexts/          # AuthContext (estado de autenticação) e AuthRedirector
-├─ routes/            # ProtectedRoute
-├─ lib/               # Utilitários (cn(), extração de erro de API, cliente do React Query)
-├─ api.ts             # Instância Axios com interceptors de JWT (attach + refresh automático em 403)
-├─ App.tsx            # Rotas da aplicação
-└─ main.tsx           # Entry point (providers: ThemeProvider, QueryClientProvider, BrowserRouter)
-```
-
-Todo recurso CRUD (Transações, Usuários, Categorias) segue o mesmo padrão: a Page mantém estado local (`showForm`, filtros, paginação), usa `useQuery` para listar e `useMutation` para criar/editar/excluir, e renderiza `PageHeader` + `FilterPanel` + `<Feature>List` + `<Feature>Form`. O Dashboard é a exceção: só leitura, um único `useQuery` de resumo por período.
-
-## 🔐 Autenticação e permissões
-
-Login via JWT; o token carrega claims de papel (`Administrator`) e permissões granulares (ex: `ManageTransactions`, `ManageCategories`). O front decodifica essas claims uma única vez no `AuthContext` e usa isso para: (a) bloquear rotas administrativas via `ProtectedRoute`, e (b) esconder ações de editar/excluir que o usuário não tem permissão pra executar — puramente por UX, a validação real acontece no backend.
-
-## ▶️ Como rodar
-
-1. Suba a API em `https://localhost:7072`.
-2. `npm install`
-3. `npm run dev`
-
-Em dev o painel chama a API pela própria origem: o Vite faz proxy de `/api` para `VITE_API_PROXY_TARGET` (padrão `https://localhost:7072`, certificado autoassinado aceito). Isso é necessário porque o cookie de refresh é `HttpOnly`, `Secure`, `SameSite=Lax` e `Path=/api` (só first-party).
-
-Em produção não existe o proxy do Vite: o servidor que entrega o build precisa expor a API em `/api` na mesma origem do painel (proxy reverso), senão o `VITE_API_URL=/api` aponta para lugar nenhum e o cookie de refresh, sendo `SameSite=Lax`, não é enviado.
-
-## 🐳 Container (produção)
-
-O [`Dockerfile`](Dockerfile) faz o build do Vite (`VITE_API_URL=/api`, `VITE_BASE_PATH_NAME=/`; o `.env` de dev fica fora da imagem) e serve o resultado num nginx sem root, na porta 8080. A config ([`nginx/default.conf.template`](nginx/default.conf.template)) faz o papel do proxy do Vite:
-
-- `/api/*` vai para `API_UPSTREAM` (variável de ambiente obrigatória; sem ela o container não sobe), com o caminho intacto, o `Host`/SNI da API (o ingress do Container Apps roteia por eles) e o `X-Forwarded-For`/`-Proto` do ingress do painel repassados sem acréscimo: a API confia em 2 saltos (`ForwardedHeaders__ForwardLimit=2`). Com esse valor, a API não pode ser alcançável direto da internet (ingress interno), senão um `X-Forwarded-For` forjado escolhe o IP que o limite por IP enxerga. `API_UPSTREAM` é só esquema e host, sem barra no fim (o container recusa subir com barra ou caminho). Timeouts longos porque a API escala a zero, e corpo de até 12 MB para o upload de contas.
-- Rotas desconhecidas caem no `index.html` (SPA), servido com `Cache-Control: no-cache`; `/assets/*` (nome com hash) com cache de um ano, `immutable`.
-- `/healthz` responde 200 sem tocar na API, para a sonda do container.
+Requirements: Node.js >= 20 (the image and CI use 22) and a running instance of the [Family Vault API](https://github.com/Filipe-Saulo/Family-Vault-Api).
 
 ```bash
-docker build -t family-vault-web .
-docker run --rm -p 8080:8080 -e API_UPSTREAM=https://<host da API> family-vault-web
+npm install
+cp .env.example .env   # dev values; override in .env.local if needed
+npm run dev
 ```
 
-O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda lint, testes e build a cada push/PR, monta a imagem e testa o container (fallback, cache e repasse de `/api` contra uma API falsa); no push para a `main` publica `ghcr.io/<dono>/family-vault-web` no GitHub Container Registry. O deploy na Azure (OIDC) está desenhado e comentado até os recursos existirem.
-
-## 💻 Requisitos
-
-- Node.js >= 20 (a imagem e o CI usam 22)
-- Uma instância da API do Family Vault rodando (alvo do proxy em `VITE_API_PROXY_TARGET` no `.env`)
-
-## ⚙️ Variáveis de ambiente
-
-O `.env` versionado já traz os valores de dev (`.env.example` é igual); sobrescreva em `.env.local`. Conteúdo:
+`.env.example` holds the three variables the panel needs; none of them is a secret:
 
 ```
 VITE_API_URL=/api
 VITE_API_PROXY_TARGET=https://localhost:7072
 VITE_BASE_PATH_NAME=/
 ```
+
+In dev the panel calls the API through its own origin: Vite proxies `/api` to `VITE_API_PROXY_TARGET` (default `https://localhost:7072`, self-signed certificate accepted). This is needed because the refresh cookie is `HttpOnly`, `Secure`, `SameSite=Lax` and `Path=/api` (first-party only). If the API runs on its `http` profile, set `VITE_API_PROXY_TARGET=http://localhost:5090`.
+
+In production there is no Vite proxy: whatever serves the build must expose the API at `/api` on the same origin (reverse proxy), otherwise `VITE_API_URL=/api` points nowhere and the `SameSite=Lax` refresh cookie is not sent.
+
+### Commands
+
+```bash
+npm run dev        # development server (Vite)
+npm run build      # type-check (tsc -b) + production build (vite build)
+npm run lint       # ESLint
+npm run preview    # preview of the production build
+npm test           # Vitest (jsdom + Testing Library), single run
+npm run test:watch # Vitest in watch mode
+```
+
+## Project structure
+
+```
+src/
+├─ Pages/            # One page per route; owns filter/pagination state and the React Query calls
+├─ components/
+│  ├─ <Feature>/      # <Feature>Form.tsx + <Feature>List.tsx per resource (Transactions, Users, Category)
+│  └─ ui/             # shadcn/ui primitives; ui/common/ for shared pieces (PageHeader, EmptyState, etc.)
+├─ services/          # API calls, one subfolder per resource
+├─ schemas/           # zod schemas used with react-hook-form
+├─ types/             # TypeScript interfaces (IBaseResponse<T>, IPagedResult<T>, etc.)
+├─ contexts/          # AuthContext (authentication state) and AuthRedirector
+├─ routes/            # ProtectedRoute
+├─ lib/               # Utilities (cn(), API error extraction, React Query client)
+├─ api.ts             # Axios instance with JWT interceptors (attach + automatic refresh on 401)
+├─ App.tsx            # Application routes
+└─ main.tsx           # Entry point (providers: ThemeProvider, QueryClientProvider, BrowserRouter)
+```
+
+Every CRUD resource (Transactions, Users, Categories) follows the same pattern: the Page keeps local state (`showForm`, filters, pagination), uses `useQuery` to list and `useMutation` to create/edit/delete, and renders `PageHeader` + `FilterPanel` + `<Feature>List` + `<Feature>Form`. The Dashboard is the exception: read-only, a single summary `useQuery` per period.
+
+## Authentication and permissions
+
+Login by JWT; the token carries the role claim (`Administrator`) and granular permissions (e.g. `ManageTransactions`, `ManageCategories`). The front end decodes these claims once in `AuthContext` and uses them to (a) block administrative routes through `ProtectedRoute`, and (b) hide edit/delete actions the user is not allowed to perform. This is UX only: the real check happens in the API.
+
+The access token stays in `localStorage` (an accepted and documented risk for this project) and the refresh token in an `HttpOnly` cookie that JavaScript cannot read.
+
+## Container (production)
+
+The [`Dockerfile`](Dockerfile) builds the Vite app (`VITE_API_URL=/api`, `VITE_BASE_PATH_NAME=/`) and serves the result on a non-root nginx, on port 8080. The config ([`nginx/default.conf.template`](nginx/default.conf.template)) plays the role of the Vite proxy:
+
+- `/api/*` goes to `API_UPSTREAM` (required environment variable; without it the container does not start), with the path intact, the API's `Host`/SNI (the Container Apps ingress routes by them) and the panel ingress's `X-Forwarded-For`/`-Proto` passed on unchanged: the API trusts 2 hops (`ForwardedHeaders__ForwardLimit=2`). With that value the API must not be reachable directly from the internet (internal ingress), otherwise a forged `X-Forwarded-For` picks the IP the per-IP limit sees. `API_UPSTREAM` is scheme and host only, with no trailing slash (the container refuses to start with a slash or a path). Long timeouts because the API scales to zero, and a body of up to 12 MB for bill uploads.
+- Unknown routes fall back to `index.html` (SPA), served with `Cache-Control: no-cache`; `/assets/*` (hashed names) with a one-year, `immutable` cache.
+- `/healthz` answers 200 without touching the API, for the container probe.
+
+```bash
+docker build -t family-vault-web .
+docker run --rm -p 8080:8080 -e API_UPSTREAM=https://<API host> family-vault-web
+```
+
+## CI/CD
+
+The workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint, tests and build on every push/PR, builds the image and tests the container (SPA fallback, cache headers and `/api` forwarding against a fake API). On push to `main` it publishes `ghcr.io/<owner>/family-vault-web` to the GitHub Container Registry and the `deploy` job updates the Azure Container App through OIDC, with no stored secret.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+Built by [Filipe Saulo](https://filipesaulo.com.br) as a portfolio project.
